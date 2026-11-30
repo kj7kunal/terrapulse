@@ -24,11 +24,12 @@ export interface UrlState {
   tz: Tz
   view: ViewMode
   event: string | null
+  fade: boolean
 }
 
 export const DEFAULT_STATE: UrlState = {
   region: DEFAULT_REGION, range: '30d', start: null, end: null, minmag: 5,
-  depth: 'all', tz: 'local', view: 'map', event: null,
+  depth: 'all', tz: 'local', view: 'map', event: null, fade: false,
 }
 
 function oneOf<T extends string>(v: string | null, allowed: readonly T[], fallback: T): T {
@@ -53,6 +54,7 @@ export function parseUrlState(search: string): UrlState {
     tz: oneOf<Tz>(q.get('tz'), TZS, DEFAULT_STATE.tz),
     view: oneOf<ViewMode>(q.get('view'), ['map', 'globe'], DEFAULT_STATE.view),
     event: q.get('event') || null,
+    fade: q.get('fade') === '1',
   }
 }
 
@@ -63,7 +65,7 @@ export function serializeUrlState(s: UrlState, existing: string): string {
   for (const k of keys) {
     const v = s[k]
     if (v == null || v === DEFAULT_STATE[k]) q.delete(k)
-    else q.set(k, String(v))
+    else q.set(k, v === true ? '1' : String(v))
   }
   return q.toString()
 }

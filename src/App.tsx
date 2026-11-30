@@ -87,7 +87,7 @@ export function App() {
         <MapView
           fc={prepared?.fc ?? null} times={prepared?.times ?? NO_TIMES} span={end - start}
           depth={url.depth} region={url.region} view={url.view} selectedId={url.event}
-          reduced={reduced} onSelect={selectEvent}
+          reduced={reduced} onSelect={selectEvent} fade={url.fade} minmag={effective} windowMs={end - start}
         />
         <div className="notices" aria-live="polite">
           {events.status === 'loading' && (
@@ -106,7 +106,7 @@ export function App() {
           )}
           {events.mock && <div className="chip mock">{t('state.mock')}</div>}
         </div>
-        <Legend />
+        <Legend fade={url.fade} />
         {url.event && (
           <DetailPanel data={data} index={prepared?.byId.get(url.event)} tz={url.tz} onClose={() => selectEvent(null)} />
         )}
@@ -115,6 +115,7 @@ export function App() {
         start={start} end={end} histTimes={histTimes} prepared={prepared} data={data}
         depth={url.depth} tz={url.tz} minmag={effective} range={url.range}
         customStart={url.start} customEnd={url.end}
+        fade={url.fade} onFade={(fade) => setUrl({ fade })}
         onPreset={onPreset} onCustom={onCustom} onSelectEvent={selectEvent}
       />
       <footer className="footer">

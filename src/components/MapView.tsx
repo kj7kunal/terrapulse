@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   AttributionControl, Map as MlMap, NavigationControl, setWorkerUrl,
   type ExpressionSpecification, type FilterSpecification, type GeoJSONSource,
@@ -6,6 +6,7 @@ import {
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import type { QuakeCollection } from '../lib/api'
+import { CLICK_MIN_FACTOR, fadeOpacity, lifetimes } from '../lib/fade'
 import { HIGHLIGHT_FRACTION, clamp, visibleCount } from '../lib/playback'
 import { DEPTH_STYLE, MAG_BASE, MAG_MAX, MAG_MIN, MAG_MIN_RADIUS, type DepthBand } from '../lib/quake'
 import { regionById } from '../lib/regions'
@@ -37,6 +38,29 @@ const zoomed = (extra: ExpressionSpecification | number = 0): ExpressionSpecific
 const hidden: ExpressionSpecification = ['boolean', ['feature-state', 'hidden'], false]
 const age: ExpressionSpecification = ['number', ['feature-state', 'age'], 1]
 
+/** Fade factor at playhead `ph` (a literal, updated via setPaintProperty): 0 before the event, else max(0, 1 - (age/life)^2). */
+const fadeFactor = (ph: number): ExpressionSpecification =>
+  ['case', ['<', ph, ['get', 't']], 0, ['max', 0, ['-', 1, ['^', ['/', ['-', ph, ['get', 't']], ['get', 'life']], 2]]]]
+
+// Each layer's base opacities; fade multiplies into them.
+const BASE_PAINT = {
+  quakes: {
+    'circle-opacity': ['case', hidden, 0, byBand((b) => DEPTH_STYLE[b].fillOpacity)],
+    'circle-stroke-opacity': ['case', hidden, 0, 0.95],
+  },
+  'quakes-recent': { 'circle-stroke-opacity': ['case', hidden, 0, ['*', 0.9, ['-', 1, age]]] },
+  'quakes-selected': { 'circle-stroke-opacity': 1 },
+} as Record<string, Record<string, ExpressionSpecification | number>>
+
+function applyFade(map: MlMap, on: boolean, ph: number) {
+  const f = on ? fadeFactor(ph) : null
+  for (const [layer, props] of Object.entries(BASE_PAINT)) {
+    for (const [prop, base] of Object.entries(props)) {
+      map.setPaintProperty(layer, prop as 'circle-opacity', f ? (['*', f, base] as ExpressionSpecification) : base)
+    }
+  }
+}
+
 function depthFilter(depth: DepthFilter): FilterSpecification | null {
   return depth === 'all' ? null : ['==', ['get', 'band'], depth]
 }
@@ -50,14 +74,25 @@ interface Props {
   view: ViewMode
   selectedId: string | null
   reduced: boolean
+  fade: boolean
+  minmag: number
+  windowMs: number
   onSelect: (id: string) => void
 }
 
-export function MapView({ fc, times, span, depth, region, view, selectedId, reduced, onSelect }: Props) {
+export function MapView({ fc, times, span, depth, region, view, selectedId, reduced, fade, minmag, windowMs, onSelect }: Props) {
   const container = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MlMap | null>(null)
   const onSelectRef = useRef(onSelect)
   onSelectRef.current = onSelect
+  const fadeRef = useRef(fade)
+  fadeRef.current = fade
+  // life (ms) per event, computed once per data/window change and carried on the feature properties.
+  const fcLife = useMemo<QuakeCollection | null>(() => {
+    if (!fc) return null
+    const lives = lifetimes(fc.features.map((f) => f.properties.mag), windowMs, minmag)
+    return { ...fc, features: fc.features.map((f, i) => ({ ...f, properties: { ...f.properties, life: lives[i] } })) }
+  }, [fc, windowMs, minmag])
   const [ready, setReady] = useState(false)
   const firstFit = useRef(true)
 
@@ -118,6 +153,7 @@ export function MapView({ fc, times, span, depth, region, view, selectedId, redu
       let best: { id: string; d: number } | null = null
       for (const f of map.queryRenderedFeatures([[x - pad, y - pad], [x + pad, y + pad]], { layers: ['quakes'] })) {
         if ((f.properties.t as number) > ph || f.geometry.type !== 'Point') continue
+        if (fadeRef.current && fadeOpacity(ph - (f.properties.t as number), f.properties.life as number) <= CLICK_MIN_FACTOR) continue
         const p = map.project(f.geometry.coordinates as [number, number])
         const d = Math.hypot(p.x - x, p.y - y)
         if (!best || d < best.d) best = { id: String(f.properties.id), d }
@@ -138,7 +174,7 @@ export function MapView({ fc, times, span, depth, region, view, selectedId, redu
   useEffect(() => {
     const map = mapRef.current
     if (!ready || !map) return
-    ;(map.getSource(SRC) as GeoJSONSource).setData(fc ?? EMPTY)
+    ;(map.getSource(SRC) as GeoJSONSource).setData(fcLife ?? EMPTY)
     map.removeFeatureState({ source: SRC })
     const hw = span * HIGHLIGHT_FRACTION
     let shown = times.length // features without state are visible
@@ -163,7 +199,18 @@ export function MapView({ fc, times, span, depth, region, view, selectedId, redu
     return usePlayback.subscribe((s, prev) => {
       if (s.playhead !== prev.playhead || s.playing !== prev.playing) apply(s.playhead, s.playing)
     })
-  }, [ready, fc, times, span, reduced])
+  }, [ready, fcLife, times, span, reduced])
+
+  // Fade: one data-driven expression per paint property; the playhead is a literal, updated only when it changes.
+  useEffect(() => {
+    const map = mapRef.current
+    if (!ready || !map) return
+    applyFade(map, fade, usePlayback.getState().playhead)
+    if (!fade) return
+    return usePlayback.subscribe((s, prev) => {
+      if (s.playhead !== prev.playhead) applyFade(map, true, s.playhead)
+    })
+  }, [ready, fade])
 
   useEffect(() => {
     const map = mapRef.current
