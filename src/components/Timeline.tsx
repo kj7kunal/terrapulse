@@ -1,18 +1,24 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react'
-import { max } from 'd3-array'
-import { scaleLinear } from 'd3-scale'
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { scaleLinear, scaleUtc } from 'd3-scale'
 import type { EventsResponse } from '../../shared/contract'
 import { t, type MessageKey } from '../i18n'
 import type { Prepared } from '../lib/api'
+import { amplitudeFractions, bucketStats, type BucketStat } from '../lib/amplitude'
 import { useElementWidth } from '../lib/hooks'
-import { SPEEDS, bucketBounds, clamp, histogram, visibleCount } from '../lib/playback'
+import { pointOnPolyline } from '../lib/polyline'
+import { SPEEDS, bucketBounds, clamp, visibleCount } from '../lib/playback'
 import { DAY_MS, formatDateTime, isoDateUTC, type Tz } from '../lib/time'
 import { RANGE_PRESETS, type DepthFilter, type RangeId, type RangePreset } from '../lib/url'
 import { restartPlayback, stepPlayback, togglePlay, usePlayback } from '../store'
 import { IconBack, IconForward, IconPause, IconPlay, IconRestart } from './Icons'
 import { Segmented } from './Segmented'
 
-const HIST_H = 48
+/** Trace height: tall enough that small day-to-day differences show; shorter on narrow screens. */
+const TRACE_H = 132
+const TRACE_H_NARROW = 96
+const TRACE_PAD = 8 // room above the trace for the playhead dot
+/** Height reserved under the trace for the time axis (baseline, ticks, labels). */
+const AXIS_H = 12
 
 interface Props {
   start: number
@@ -39,13 +45,64 @@ export function Timeline(props: Props) {
   const setPlayhead = usePlayback((s) => s.setPlayhead)
   const setSpeed = usePlayback((s) => s.setSpeed)
   const [histRef, width] = useElementWidth<HTMLDivElement>()
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const span = Math.max(1, end - start)
 
   const n = clamp(Math.floor(width / 8), 24, 160)
-  const counts = useMemo(() => histogram(histTimes, start, end, n), [histTimes, start, end, n])
+  const histH = width < 520 ? TRACE_H_NARROW : TRACE_H
   const x = scaleLinear().domain([start, end]).range([0, width])
-  const y = scaleLinear().domain([0, Math.max(1, max(counts) ?? 0)]).range([0, HIST_H - 4])
-  const progress = `${((clamp(playhead, start, end) - start) / span) * 100}%`
+
+  const stats = useMemo(() => {
+    if (!props.prepared || !props.data) return null
+    const { times, bands } = props.prepared
+    const mags = props.data.events.mag
+    const ts: number[] = []
+    const ms: (number | null)[] = []
+    for (let i = 0; i < times.length; i++) {
+      if (props.depth !== 'all' && bands[i] !== props.depth) continue
+      ts.push(times[i])
+      ms.push(mags[i] ?? null)
+    }
+    return bucketStats(ts, ms, start, end, n)
+  }, [props.prepared, props.data, props.depth, start, end, n])
+
+  // Trace as slider: click/drag anywhere on it seeks; the pointer is captured for the whole drag.
+  const svgRef = useRef<SVGSVGElement>(null)
+  const dragging = useRef(false)
+  const seek = (clientX: number) => {
+    const r = svgRef.current?.getBoundingClientRect()
+    if (!r || r.width <= 0) return
+    setPlayhead(start + clamp((clientX - r.left) / r.width, 0, 1) * span)
+  }
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return
+    dragging.current = true
+    e.currentTarget.setPointerCapture(e.pointerId)
+    e.currentTarget.focus({ preventScroll: true })
+    seek(e.clientX)
+  }
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => { if (dragging.current) seek(e.clientX) }
+  const endDrag = (e: PointerEvent<HTMLDivElement>) => {
+    dragging.current = false
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId)
+  }
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return
+    const k = e.key
+    if (k === 'ArrowLeft' || k === 'ArrowDown') stepPlayback(-1, start, end)
+    else if (k === 'ArrowRight' || k === 'ArrowUp') stepPlayback(1, start, end)
+    else if (k === 'Home') restartPlayback(start)
+    else if (k === 'End') setPlayhead(end)
+    else return // Space and the rest fall through to the global handler
+    e.preventDefault()
+    e.stopPropagation() // arrows/Home are also bound globally; avoid a double step
+  }
+  const sliderProps = {
+    role: 'slider', tabIndex: 0, 'aria-label': t('play.scrubber'),
+    'aria-valuemin': start, 'aria-valuemax': end, 'aria-valuenow': Math.round(clamp(playhead, start, end)),
+    'aria-valuetext': formatDateTime(playhead, tz), 'aria-orientation': 'horizontal' as const,
+    onPointerDown, onPointerMove, onPointerUp: endDrag, onPointerCancel: endDrag, onKeyDown,
+  }
 
   const windowLabel = range === 'custom'
     ? t('range.label.custom', { start: isoDateUTC(start), end: isoDateUTC(end - 1) })
@@ -82,31 +139,21 @@ export function Timeline(props: Props) {
       {range === 'custom' && <CustomRange start={props.customStart} end={props.customEnd} onApply={props.onCustom} />}
 
       <div className="track">
-        <div className="hist" ref={histRef}>
-          <svg width={width} height={HIST_H} role="img" aria-label={t('play.histogram')}>
-            {width > 0 && counts.map((c, i) => {
+        <div className="hist hist-slider" ref={histRef} style={{ height: histH }} {...sliderProps}>
+          <svg ref={svgRef} width={width} height={histH} aria-hidden="true">
+            {width > 0 && stats && <Trace stats={stats} h={histH} start={start} end={end} n={n} width={width} playhead={playhead} playing={playing} uid={uid} />}
+            {width > 0 && stats && stats.map((st, i) => {
               const [a, b] = bucketBounds(i, start, end, n)
               const x0 = x(a)
-              const w = Math.max(1, x(b) - x0 - 1.5)
-              const h = c ? Math.max(2, y(c)) : 0
-              const state = b <= playhead ? 'past' : a <= playhead ? 'current' : 'future'
               return (
-                <g key={i} className={`bar ${state}`} onClick={() => setPlayhead(b)}>
-                  <title>{t('play.barTitle', { count: c, from: formatDateTime(a, tz, { seconds: false }), to: formatDateTime(b, tz, { seconds: false }) })}</title>
-                  <rect className="hit" x={x0} y={0} width={Math.max(1, x(b) - x0)} height={HIST_H} />
-                  <rect className="fill" x={x0} y={HIST_H - h} width={w} height={h} rx={1} />
+                <g key={i} className="bar">
+                  <title>{st.count && st.maxMag != null ? t('play.pulseTitle', { count: st.count, mag: st.maxMag.toFixed(1) }) : t('play.pulseTitleNone')}</title>
+                  <rect className="hit" x={x0} y={0} width={Math.max(1, x(b) - x0)} height={histH} />
                 </g>
               )
             })}
-            {width > 0 && <line className="ph-line" x1={x(playhead)} x2={x(playhead)} y1={0} y2={HIST_H} />}
           </svg>
         </div>
-        <input
-          className="scrub" type="range" min={start} max={end} step={Math.max(1, Math.round(span / 2000))}
-          value={clamp(playhead, start, end)} onChange={(e) => setPlayhead(Number(e.target.value))}
-          aria-label={t('play.scrubber')} aria-valuetext={formatDateTime(playhead, tz)}
-          style={{ '--p': progress } as CSSProperties}
-        />
       </div>
 
       <div className="tl-labels">
@@ -115,6 +162,51 @@ export function Timeline(props: Props) {
         <span>{formatDateTime(end, tz, { seconds: false })}</span>
       </div>
     </section>
+  )
+}
+
+/** Seismogram-style trace: a mirrored line through bucket centres, a faint UTC axis underneath, and a dot riding the line at the playhead. */
+function Trace({ stats, h, start, end, n, width, playhead, playing, uid }: { stats: BucketStat[]; h: number; start: number; end: number; n: number; width: number; playhead: number; playing: boolean; uid: string }) {
+  const x = scaleLinear().domain([start, end]).range([0, width])
+  const axisY = h - AXIS_H
+  const mid = (axisY + TRACE_PAD) / 2
+  const half = mid - TRACE_PAD
+  const fr = amplitudeFractions(stats)
+  const line: [number, number][] = [[0, mid]] // the exact points of the drawn path (signed y), used to place the playhead dot
+  fr.forEach((f, i) => {
+    const [a, b] = bucketBounds(i, start, end, n)
+    const amp = stats[i].count ? Math.max(1.5, f * half) : 0.6
+    const q = (x(b) - x(a)) / 4
+    line.push([+(x(a) + q).toFixed(1), +(mid - amp).toFixed(1)], [+(x(b) - q).toFixed(1), +(mid + amp).toFixed(1)])
+  })
+  line.push([width, mid])
+  const d = line.map(([lx, ly], i) => `${i ? 'L' : 'M'}${lx},${ly}`).join(' ')
+  const px = clamp(x(playhead), 0, width)
+  const py = pointOnPolyline(line, px)
+  const time = scaleUtc().domain([start, end]).range([0, width])
+  const tickCount = [5, 6, 4, 7].find((c) => { const k = time.ticks(c).length; return k >= 4 && k <= 7 }) ?? 5
+  const ticks = time.ticks(tickCount)
+  const fmt = time.tickFormat(tickCount)
+  return (
+    <g className="hist-trace" pointerEvents="none">
+      <defs>
+        <clipPath id={`${uid}-past`}><rect x={0} y={-2} width={px} height={h + 4} /></clipPath>
+      </defs>
+      <path className="trace future" d={d} />
+      <path className="trace past" d={d} clipPath={`url(#${uid}-past)`} />
+      <line className="trace-base" x1={0} x2={width} y1={axisY} y2={axisY} />
+      {ticks.map((tk) => (
+        <g key={tk.getTime()} transform={`translate(${time(tk).toFixed(1)},0)`}>
+          <line className="trace-tick" y1={axisY} y2={axisY + 3} />
+          <text className="trace-label" y={h - 1} textAnchor="middle">{fmt(tk)}</text>
+        </g>
+      ))}
+      <g className={`pulse-dot${playing ? ' playing' : ''}`} transform={`translate(${px.toFixed(1)},${py.toFixed(1)})`}>
+        <circle className="halo" r={9} />
+        <circle className="core" r={4.5} />
+        <circle className="dot-hit" r={16} pointerEvents="all" />
+      </g>
+    </g>
   )
 }
 

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { pointOnPolyline } from '../src/lib/polyline'
+import { amplitudeFractions, bucketStats } from '../src/lib/amplitude'
 import {
   BASE_PLAYBACK_MS, advancePlayhead, bucketBounds, bucketIndex, bucketThresholds, histogram,
   playDurationMs, playStartPosition, playheadDelta, stepPlayhead, visibleCount,
@@ -85,5 +87,44 @@ describe('speed math', () => {
   it('restarts from the beginning when play is pressed at the end', () => {
     expect(playStartPosition(100, 0, 100)).toBe(0)
     expect(playStartPosition(40, 0, 100)).toBe(40)
+  })
+})
+
+describe('amplitude', () => {
+  // window [0, 30), 3 buckets: [0,10) two events M5 + M6, [10,20) empty, [20,30] one M5
+  const stats = bucketStats([1, 2, 25], [5, 6, 5], 0, 30, 3)
+  it('computes count, largest magnitude and energy per bucket', () => {
+    expect(stats.map((s) => s.count)).toEqual([2, 0, 1])
+    expect(stats.map((s) => s.maxMag)).toEqual([6, null, 5])
+    expect(stats[0].energy).toBeCloseTo(10 ** 7.5 + 10 ** 9, 0)
+  })
+  it('scales log10 energy from min to max non-empty bucket; empty stays 0', () => {
+    const f = amplitudeFractions(stats)
+    expect(f[0]).toBe(1)
+    expect(f[1]).toBe(0)
+    expect(f[2]).toBeCloseTo(0, 10) // lowest non-empty bucket maps to 0 (drawn at the minimum visible height)
+    const g = amplitudeFractions(bucketStats([1, 12, 25], [5, 6, 7], 0, 30, 3))
+    expect(g[0]).toBe(0)
+    expect(g[1]).toBeCloseTo(0.5, 10)
+    expect(g[2]).toBe(1)
+  })
+  it('with one level gives 1, and no events gives zeros', () => {
+    expect(amplitudeFractions(bucketStats([1], [4], 0, 30, 3))).toEqual([1, 0, 0])
+    expect(amplitudeFractions(bucketStats([], [], 0, 30, 3))).toEqual([0, 0, 0])
+  })
+})
+
+describe('pointOnPolyline', () => {
+  const pts: [number, number][] = [[0, 10], [10, 30], [20, 0]]
+  it('interpolates between neighbouring points, above or below', () => {
+    expect(pointOnPolyline(pts, 5)).toBe(20)
+    expect(pointOnPolyline(pts, 15)).toBe(15)
+  })
+  it('returns the point y exactly on a point', () => {
+    expect(pointOnPolyline(pts, 10)).toBe(30)
+  })
+  it('clamps outside the range', () => {
+    expect(pointOnPolyline(pts, -5)).toBe(10)
+    expect(pointOnPolyline(pts, 99)).toBe(0)
   })
 })
