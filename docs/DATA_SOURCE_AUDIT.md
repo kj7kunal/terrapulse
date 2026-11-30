@@ -1,6 +1,6 @@
 # Data source audit
 
-- **Status:** Milestone 0 gate. The owner signs off when the owner merges this document.
+- **Status:** signed off. The owner merged this document in PR #3 on 2026-11-30.
 - **Test date:** 2026-11-30, 06:11Z to 06:40Z. All requests were read-only GET requests.
 - **Evidence:** each statement in this document has a source in one evidence file. Each evidence file gives the exact queries, the response samples and the documentation links.
 
