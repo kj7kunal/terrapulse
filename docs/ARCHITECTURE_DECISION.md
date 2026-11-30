@@ -6,6 +6,23 @@
 - **Evidence:** [`architecture/evidence-frontend.md`](architecture/evidence-frontend.md), [`architecture/evidence-backend.md`](architecture/evidence-backend.md).
 - **Versions:** the coordinator checked each package version in section 2 with `npm view` on 2026-11-30. The `@vercel/schedules` data comes from that check only. It is not in an evidence file.
 
+## 0. v0 simplification (2026-11-30)
+
+The owner changed the scope. TerraPulse is a hobby project. A working v0 comes first. Hourly data updates are enough.
+
+**v0 design:**
+
+1. One Vercel Function, `api/events.ts`, gets the selected time window from the USGS FDSN service. It converts the response to the column format in `shared/contract.ts`.
+2. The CDN keeps each response for 1 hour (windows that end in the last 2 days) or 1 day (older windows).
+3. USGS applies its own revisions, merges and deletions. Thus the data is correct within 1 hour without a local copy.
+4. The browser does the rest: map, timeline, filters, regions, event detail and URL state.
+
+**Not in v0:** the database, QStash, Vercel Schedules, the backfill script, the revision audit, JMA enrichment and clustering. Sections 5.1, 6, 8 and 13 describe the full design. They stay valid for a later version if the owner wants it.
+
+**Magnitude floors:** a long window can contain too many events. The API raises the minimum magnitude: 4.0 for windows up to 1 year, 5.0 up to 10 years, 6.0 up to 50 years and 6.5 for longer windows. The response gives both values, and the UI shows them.
+
+**Owner actions for v0:** none. v0 needs no account other than Vercel.
+
 ## 1. Fixed decisions
 
 These decisions are not open in this document.
