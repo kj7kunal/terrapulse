@@ -35,6 +35,8 @@ interface Props {
   onPreset: (r: RangePreset) => void
   onCustom: (start: string, end: string) => void
   onSelectEvent: (id: string) => void
+  fade: boolean
+  onFade: (on: boolean) => void
 }
 
 export function Timeline(props: Props) {
@@ -123,6 +125,9 @@ export function Timeline(props: Props) {
           className="speeds" label={t('play.speed')} title={t('play.speedHint')} value={String(speed)}
           onChange={(v) => setSpeed(Number(v))} options={SPEEDS.map((s) => ({ value: String(s), label: `${s}×` }))}
         />
+        <button type="button" className="fade-btn" aria-pressed={props.fade} title={t('play.fadeHint')} onClick={() => props.onFade(!props.fade)}>
+          {t('play.fade')}
+        </button>
         <div className="tl-now">
           <span className="tl-window">{windowLabel} · M{props.minmag}+</span>
           <time className="tl-time" dateTime={new Date(playhead).toISOString()}>{formatDateTime(playhead, tz, { seconds: false })}</time>

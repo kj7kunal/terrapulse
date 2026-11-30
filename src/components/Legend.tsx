@@ -4,7 +4,7 @@ import { DEPTH_BANDS, DEPTH_STYLE, magnitudeRadius } from '../lib/quake'
 
 const MAGS = [4, 5, 6, 7, 8]
 
-export function Legend() {
+export function Legend({ fade }: { fade: boolean }) {
   const [open] = useState(() => window.matchMedia('(min-width: 720px)').matches)
   const radii = MAGS.map((m) => magnitudeRadius(m))
   const h = radii[radii.length - 1] * 2 + 2
@@ -48,6 +48,7 @@ export function Legend() {
             {t('legend.selected')}
           </li>
         </ul>
+        {fade && <p className="legend-note">{t('legend.fade')}</p>}
       </div>
     </details>
   )
