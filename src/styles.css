@@ -154,9 +154,10 @@ input[aria-invalid="true"] { border-color: rgba(240, 163, 94, 0.6); }
 .tl-ranges { display: flex; gap: 8px; align-items: center; }
 .tl-custom { display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
 
-.track { display: grid; gap: 0; }
-.hist { padding: 0 8px; height: 48px; }
-.hist svg { display: block; overflow: visible; }
+.track { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 0; }
+.hist { padding: 0 8px; height: 48px; min-width: 0; max-width: 100%; overflow: hidden; }
+.hist svg { display: block; width: 100%; max-width: 100%; overflow: visible; }
+.lbl-short { display: none; }
 .bar { cursor: pointer; }
 .bar .hit { fill: transparent; }
 
@@ -210,6 +211,11 @@ input[aria-invalid="true"] { border-color: rgba(240, 163, 94, 0.6); }
   .tl-controls { gap: 8px; }
   .tl-now { order: -1; width: 100%; flex-direction: row; justify-content: space-between; align-items: baseline; text-align: left; }
   .tl-ranges { width: 100%; }
+  .tl-custom { flex-wrap: nowrap; gap: 8px; justify-content: stretch; }
+  .tl-custom .field { flex: 1 1 0; min-width: 0; }
+  .tl-custom .field input { flex: 1 1 0; min-width: 0; width: 100%; }
+  .tl-custom .lbl-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tl-custom .lbl-short { display: inline-block; flex: none; width: 34px; }
   .tl-ranges .seg { width: 100%; justify-content: space-between; }
   .speeds button { padding: 4px 6px; }
   .tl-labels > span:first-child, .tl-labels > span:last-child { display: none; }

@@ -54,6 +54,8 @@
   "range.label.custom": "{start} to {end} (UTC)",
   "range.start": "Start (UTC)",
   "range.end": "End (UTC)",
+  "range.startShort": "From",
+  "range.endShort": "To",
   "timeline.label": "Timeline",
   "play.transport": "Playback",
   "play.play": "Play",

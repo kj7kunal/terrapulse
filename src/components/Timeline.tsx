@@ -140,7 +140,7 @@ export function Timeline(props: Props) {
 
       <div className="track">
         <div className="hist hist-slider" ref={histRef} style={{ height: histH }} {...sliderProps}>
-          <svg ref={svgRef} width={width} height={histH} aria-hidden="true">
+          <svg ref={svgRef} width={width} height={histH} style={{ width: '100%', maxWidth: '100%' }} aria-hidden="true">
             {width > 0 && stats && <Trace stats={stats} h={histH} start={start} end={end} n={n} width={width} playhead={playhead} playing={playing} uid={uid} />}
             {width > 0 && stats && stats.map((st, i) => {
               const [a, b] = bucketBounds(i, start, end, n)
@@ -241,10 +241,10 @@ function CustomRange({ start, end, onApply }: { start: string | null; end: strin
   }
   return (
     <div className="tl-custom">
-      <label className="field inline"><span>{t('range.start')}</span>
+      <label className="field inline"><span className="lbl-full">{t('range.start')}</span><span className="lbl-short" aria-hidden="true">{t('range.startShort')}</span>
         <input type="date" value={s} max={e || today} onChange={(ev) => apply(ev.target.value, e)} aria-invalid={!valid} />
       </label>
-      <label className="field inline"><span>{t('range.end')}</span>
+      <label className="field inline"><span className="lbl-full">{t('range.end')}</span><span className="lbl-short" aria-hidden="true">{t('range.endShort')}</span>
         <input type="date" value={e} min={s} max={today} onChange={(ev) => apply(s, ev.target.value)} aria-invalid={!valid} />
       </label>
     </div>
