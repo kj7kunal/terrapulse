@@ -15,11 +15,16 @@ const flag = (name) => args.includes(name);
 const projDir = join(homedir(), ".claude", "projects", process.cwd().replace(/[^A-Za-z0-9]/g, "-"));
 if (!existsSync(projDir)) { console.error(`No transcripts at ${projDir}`); process.exit(1); }
 
+const fail = (msg) => { console.error(`token-usage: ${msg}`); process.exit(1); };
+
 let since = opt("--since");
 if (since === "last-commit") {
-  try { since = execSync("git log -1 --format=%cI", { encoding: "utf8" }).trim(); } catch { since = undefined; }
+  try { since = execSync("git log -1 --format=%cI", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); }
+  catch { fail("cannot read the last commit time (git log failed)"); }
+  if (!since) fail("the repository has no commits");
 }
 const sinceMs = since ? Date.parse(since) : -Infinity;
+if (Number.isNaN(sinceMs)) fail(`invalid --since value: ${since}`);
 
 const sessions = readdirSync(projDir).filter((f) => f.endsWith(".jsonl")).map((f) => f.slice(0, -6))
   .sort((a, b) => statSync(join(projDir, `${b}.jsonl`)).mtimeMs - statSync(join(projDir, `${a}.jsonl`)).mtimeMs);
