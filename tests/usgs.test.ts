@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import sample from './usgs-sample.json'
-import { chunkWindow, fetchEvents, normalizeQuery, QueryError, toColumns, type Fetch } from '../lib/usgs.js'
+import { fetchEvents, normalizeQuery, QueryError, toColumns, type Fetch } from '../lib/usgs.js'
 
 const NOW = new Date('2026-11-30T12:00:00Z')
 const ok = (features: unknown[]) => new Response(JSON.stringify({ features }), { status: 200 })
@@ -40,17 +40,6 @@ describe('normalizeQuery', () => {
   })
 })
 
-describe('chunkWindow', () => {
-  it('keeps windows up to 1 year whole', () => {
-    expect(chunkWindow('2025-03-01', '2026-03-01')).toEqual([['2025-03-01', '2026-03-01']])
-  })
-  it('splits longer windows at calendar-year boundaries', () => {
-    expect(chunkWindow('2023-06-15', '2026-02-01')).toEqual([
-      ['2023-06-15', '2024-01-01'], ['2024-01-01', '2025-01-01'], ['2025-01-01', '2026-01-01'], ['2026-01-01', '2026-02-01'],
-    ])
-  })
-})
-
 describe('fetchEvents', () => {
   it('builds the FDSN URL with User-Agent', async () => {
     const calls: Array<{ url: string; ua?: string }> = []
@@ -59,17 +48,33 @@ describe('fetchEvents', () => {
     expect(calls[0].url).toBe('https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&eventtype=earthquake&orderby=time-asc&starttime=2011-03-01&endtime=2011-04-01&minmagnitude=6')
     expect(calls[0].ua).toBe('TerraPulse/0.1 (hobby project)')
   })
-  it('fetches multi-year windows in chunks with concurrency <= 4', async () => {
-    let inflight = 0, peak = 0, n = 0
+  it('makes exactly one request for a 10-year window', async () => {
+    let n = 0
+    const f: Fetch = async () => { n++; return ok([]) }
+    await fetchEvents({ start: '2010-01-01', end: '2020-01-01', minmag: 6 }, f)
+    expect(n).toBe(1)
+  })
+  it('splits an over-limit 400 into 2 requests', async () => {
+    let n = 0
     const f: Fetch = async () => {
-      n++; inflight++; peak = Math.max(peak, inflight)
-      await new Promise((r) => setTimeout(r, 5))
-      inflight--; return ok([])
+      n++
+      return n === 1 ? new Response('exceeds search limit of 20000.', { status: 400 }) : ok([])
     }
     await fetchEvents({ start: '2010-01-01', end: '2020-01-01', minmag: 6 }, f)
-    expect(n).toBe(10)
-    expect(peak).toBeLessThanOrEqual(4)
-    expect(peak).toBeGreaterThan(1)
+    expect(n).toBe(3) // 1 failed whole-window request + 2 halves
+  })
+  it('retries once after a 429 and succeeds', async () => {
+    let n = 0
+    const f: Fetch = async () => { n++; return n === 1 ? new Response('', { status: 429, headers: { 'Retry-After': '0' } }) : ok([feat('a', 1)]) }
+    const cols = await fetchEvents({ start: '2024-01-01', end: '2024-02-01', minmag: 4 }, f)
+    expect(n).toBe(2)
+    expect(cols.id).toEqual(['a'])
+  })
+  it('throws after two 429s', async () => {
+    let n = 0
+    const f: Fetch = async () => { n++; return new Response('', { status: 429, headers: { 'Retry-After': '0' } }) }
+    await expect(fetchEvents({ start: '2024-01-01', end: '2024-02-01', minmag: 4 }, f)).rejects.toThrow(/429/)
+    expect(n).toBe(2)
   })
   it('splits recursively on over-limit 400', async () => {
     const t0 = Date.parse('2024-01-10T00:00:00Z')
@@ -86,7 +91,7 @@ describe('fetchEvents', () => {
     expect(cols.id).toEqual(['a']) // duplicates across halves merged
   })
   it('throws on other upstream errors and non-splittable 400s', async () => {
-    await expect(fetchEvents({ start: '2024-01-01', end: '2024-02-01', minmag: 4 }, async () => new Response('x', { status: 503 }))).rejects.toThrow(/503/)
+    await expect(fetchEvents({ start: '2024-01-01', end: '2024-02-01', minmag: 4 }, async () => new Response('x', { status: 500 }))).rejects.toThrow(/500/)
     await expect(fetchEvents({ start: '2024-01-01', end: '2024-02-01', minmag: 4 }, async () => new Response('bad', { status: 400 }))).rejects.toThrow(/400/)
   })
 })

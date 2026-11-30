@@ -5,7 +5,9 @@ export interface NormalizedQuery { query: Query; requestedMinmag: number }
 export type Fetch = (url: string, init?: { headers?: Record<string, string> }) => Promise<Response>
 
 export class QueryError extends Error {}
-export class UpstreamError extends Error {}
+export class UpstreamError extends Error {
+  constructor(message: string, readonly status?: number) { super(message) }
+}
 
 const DAY = 86_400_000
 const MIN_START = '1900-01-01'
@@ -51,21 +53,6 @@ export function normalizeQuery(
   return { query: { start: day(start), end: day(end), minmag }, requestedMinmag }
 }
 
-/** Split [start,end) into calendar-year chunks when longer than 1 year; otherwise one chunk. */
-export function chunkWindow(start: string, end: string): Array<[string, string]> {
-  const s = parseDay(start, 'start'), e = parseDay(end, 'end')
-  if (e <= addYears(s, 1)) return [[start, end]]
-  const out: Array<[string, string]> = []
-  let cur = s
-  while (cur < e) {
-    const nextJan = Date.UTC(new Date(cur).getUTCFullYear() + 1, 0, 1)
-    const next = Math.min(nextJan, e)
-    out.push([day(cur), day(next)])
-    cur = next
-  }
-  return out
-}
-
 interface Feature {
   id: string
   properties?: { time?: number | null; updated?: number | null; mag?: number | null; magType?: string | null; place?: string | null; status?: string | null; tsunami?: number | null }
@@ -78,8 +65,21 @@ export function buildUrl(start: string, end: string, minmag: number): string {
 
 const iso = (ms: number) => new Date(ms).toISOString().slice(0, 19)
 
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
+
+/** One request; on HTTP 429/503 waits Retry-After (cap 3 s, default 1 s) and retries once. */
+async function request(url: string, f: Fetch): Promise<Response> {
+  const init = { headers: { 'User-Agent': USER_AGENT } }
+  const res = await f(url, init)
+  if (res.status !== 429 && res.status !== 503) return res
+  const ra = Number(res.headers.get('Retry-After'))
+  const wait = res.headers.get('Retry-After') !== null && Number.isFinite(ra) && ra >= 0 ? Math.min(ra, 3) : 1
+  await sleep(wait * 1000)
+  return f(url, init)
+}
+
 async function fetchChunk(start: string, end: string, minmag: number, f: Fetch): Promise<Feature[]> {
-  const res = await f(buildUrl(start, end, minmag), { headers: { 'User-Agent': USER_AGENT } })
+  const res = await request(buildUrl(start, end, minmag), f)
   if (res.ok) {
     const body = (await res.json()) as { features?: Feature[] }
     return body.features ?? []
@@ -89,19 +89,12 @@ async function fetchChunk(start: string, end: string, minmag: number, f: Fetch):
     const s = Date.parse(start.length === 10 ? `${start}T00:00:00Z` : `${start}Z`)
     const e = Date.parse(end.length === 10 ? `${end}T00:00:00Z` : `${end}Z`)
     const mid = Math.floor((s + e) / 2 / 1000) * 1000
-    if (mid <= s || mid >= e) throw new UpstreamError('USGS result limit exceeded on an indivisible window')
-    const [a, b] = await Promise.all([fetchChunk(start, iso(mid), minmag, f), fetchChunk(iso(mid), end, minmag, f)])
+    if (mid <= s || mid >= e) throw new UpstreamError('USGS result limit exceeded on an indivisible window', 400)
+    const a = await fetchChunk(start, iso(mid), minmag, f)
+    const b = await fetchChunk(iso(mid), end, minmag, f)
     return a.concat(b)
   }
-  throw new UpstreamError(`USGS returned HTTP ${res.status}`)
-}
-
-async function pool<T, R>(items: T[], limit: number, fn: (t: T) => Promise<R>): Promise<R[]> {
-  const results: R[] = new Array(items.length)
-  let next = 0
-  const worker = async () => { while (next < items.length) { const i = next++; results[i] = await fn(items[i]) } }
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker))
-  return results
+  throw new UpstreamError(`USGS returned HTTP ${res.status}`, res.status)
 }
 
 export function toColumns(features: Feature[]): EventColumns {
@@ -129,7 +122,5 @@ export function toColumns(features: Feature[]): EventColumns {
 }
 
 export async function fetchEvents(query: Query, fetchImpl: Fetch = fetch as Fetch): Promise<EventColumns> {
-  const chunks = chunkWindow(query.start, query.end)
-  const parts = await pool(chunks, 4, ([s, e]) => fetchChunk(s, e, query.minmag, fetchImpl))
-  return toColumns(parts.flat())
+  return toColumns(await fetchChunk(query.start, query.end, query.minmag, fetchImpl))
 }
