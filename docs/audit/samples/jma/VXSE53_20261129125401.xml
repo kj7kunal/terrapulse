@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/">
+<Control>
+<Title>震源・震度に関する情報</Title>
+<DateTime>2026-11-29T12:54:01Z</DateTime>
+<Status>通常</Status>
+<EditorialOffice>大阪管区気象台</EditorialOffice>
+<PublishingOffice>気象庁</PublishingOffice>
+</Control>
+<Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+<Title>震源・震度情報</Title>
+<ReportDateTime>2026-11-29T21:54:00+09:00</ReportDateTime>
+<TargetDateTime>2026-11-29T21:54:00+09:00</TargetDateTime>
+<EventID>20261129215007</EventID>
+<InfoType>発表</InfoType>
+<Serial>1</Serial>
+<InfoKind>地震情報</InfoKind>
+<InfoKindVersion>1.0_1</InfoKindVersion>
+<Headline>
+<Text>２９日２１時５０分ころ、地震がありました。</Text>
+<Information type="震源・震度に関する情報（細分区域）">
+<Item>
+<Kind><Name>震度３</Name></Kind>
+<Areas codeType="地震情報／細分区域">
+<Area><Name>鹿児島県薩摩</Name><Code>770</Code></Area>
+</Areas>
+</Item>
+</Information>
+<Information type="震源・震度に関する情報（市町村等）">
+<Item>
+<Kind><Name>震度３</Name></Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area><Name>長島町</Name><Code>4640400</Code></Area>
+</Areas>
+</Item>
+</Information>
+</Headline>
+</Head>
+<Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/seismology1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/">
+<Earthquake>
+<OriginTime>2026-11-29T21:50:00+09:00</OriginTime>
+<ArrivalTime>2026-11-29T21:50:00+09:00</ArrivalTime>
+<Hypocenter>
+<Area>
+<Name>天草灘</Name>
+<Code type="震央地名">784</Code>
+<jmx_eb:Coordinate description="北緯３２．１度　東経１３０．０度　深さ　１０ｋｍ" >+32.1+130.0-10000/</jmx_eb:Coordinate>
+</Area>
+</Hypocenter>
+<jmx_eb:Magnitude type="Mj" description="Ｍ３．８">3.8</jmx_eb:Magnitude>
+</Earthquake>
+<Intensity>
+<Observation>
+<CodeDefine>
+<Type xpath="Pref/Code">地震情報／都道府県等</Type>
+<Type xpath="Pref/Area/Code">地震情報／細分区域</Type>
+<Type xpath="Pref/Area/City/Code">気象・地震・火山情報／市町村等</Type>
+<Type xpath="Pref/Area/City/IntensityStation/Code">震度観測点</Type>
+</CodeDefine>
+<MaxInt>3</MaxInt>
+<Pref><Name>鹿児島県</Name><Code>46</Code><MaxInt>3</MaxInt>
+<Area><Name>鹿児島県薩摩</Name><Code>770</Code><MaxInt>3</MaxInt>
+<City><Name>長島町</Name><Code>4640400</Code><MaxInt>3</MaxInt>
+<IntensityStation><Name>長島町鷹巣＊</Name><Code>4640420</Code><Int>3</Int></IntensityStation>
+<IntensityStation><Name>長島町伊唐島＊</Name><Code>4640434</Code><Int>3</Int></IntensityStation>
+<IntensityStation><Name>長島町獅子島＊</Name><Code>4640431</Code><Int>2</Int></IntensityStation>
+<IntensityStation><Name>長島町指江＊</Name><Code>4640433</Code><Int>2</Int></IntensityStation>
+</City>
+<City><Name>阿久根市</Name><Code>4620600</Code><MaxInt>2</MaxInt>
+<IntensityStation><Name>阿久根市鶴見町＊</Name><Code>4620620</Code><Int>2</Int></IntensityStation>
+<IntensityStation><Name>阿久根市赤瀬川</Name><Code>4620601</Code><Int>1</Int></IntensityStation>
+</City>
+<City><Name>さつま町</Name><Code>4639200</Code><MaxInt>2</MaxInt>
+<IntensityStation><Name>さつま町神子＊</Name><Code>4639230</Code><Int>2</Int></IntensityStation>
+<IntensityStation><Name>さつま町宮之城屋地</Name><Code>4639201</Code><Int>1</Int></IntensityStation>
+<IntensityStation><Name>さつま町宮之城保健センタ＊</Name><Code>4639220</Code><Int>1</Int></IntensityStation>
+</City>
+<City><Name>鹿児島市</Name><Code>4620100</Code><MaxInt>1</MaxInt>
+<IntensityStation><Name>鹿児島市下福元</Name><Code>4620101</Code><Int>1</Int></IntensityStation>
+</City>
+<City><Name>鹿児島出水市</Name><Code>4620800</Code><MaxInt>1</MaxInt>
+<IntensityStation><Name>鹿児島出水市野田町＊</Name><Code>4620836</Code><Int>1</Int></IntensityStation>
+</City>
+<City><Name>薩摩川内市</Name><Code>4621501</Code><MaxInt>1</MaxInt>
+<IntensityStation><Name>薩摩川内市中郷</Name><Code>4621500</Code><Int>1</Int></IntensityStation>
+<IntensityStation><Name>薩摩川内市神田町＊</Name><Code>4621520</Code><Int>1</Int></IntensityStation>
+<IntensityStation><Name>薩摩川内市祁答院町＊</Name><Code>4621533</Code><Int>1</Int></IntensityStation>
+<IntensityStation><Name>薩摩川内市入来町＊</Name><Code>4621536</Code><Int>1</Int></IntensityStation>
+<IntensityStation><Name>薩摩川内市東郷町＊</Name><Code>4621537</Code><Int>1</Int></IntensityStation>
+</City>
+<City><Name>いちき串木野市</Name><Code>4621900</Code><MaxInt>1</MaxInt>
+<IntensityStation><Name>いちき串木野市緑町＊</Name><Code>4621920</Code><Int>1</Int></IntensityStation>
+</City>
+<City><Name>伊佐市</Name><Code>4622400</Code><MaxInt>1</MaxInt>
+<IntensityStation><Name>伊佐市大口鳥巣＊</Name><Code>4622420</Code><Int>1</Int></IntensityStation>
+</City>
+</Area>
+<Area><Name>鹿児島県甑島</Name><Code>775</Code><MaxInt>1</MaxInt>
+<City><Name>薩摩川内市甑島</Name><Code>4621502</Code><MaxInt>1</MaxInt>
+<IntensityStation><Name>薩摩川内市上甑町＊</Name><Code>4621522</Code><Int>1</Int></IntensityStation>
+<IntensityStation><Name>薩摩川内市鹿島町＊</Name><Code>4621535</Code><Int>1</Int></IntensityStation>
+</City>
+</Area>
+</Pref>
+<Pref><Name>熊本県</Name><Code>43</Code><MaxInt>2</MaxInt>
+<Area><Name>熊本県天草・芦北</Name><Code>743</Code><MaxInt>2</MaxInt>
+<City><Name>天草市</Name><Code>4321500</Code><MaxInt>2</MaxInt>
+<IntensityStation><Name>天草市牛深町</Name><Code>4321501</Code><Int>2</Int></IntensityStation>
+<IntensityStation><Name>天草市天草町＊</Name><Code>4321522</Code><Int>2</Int></IntensityStation>
+<IntensityStation><Name>天草市河浦町＊</Name><Code>4321535</Code><Int>2</Int></IntensityStation>
+<IntensityStation><Name>天草市五和町＊</Name><Code>4321539</Code><Int>1</Int></IntensityStation>
+</City>
+<City><Name>水俣市</Name><Code>4320500</Code><MaxInt>1</MaxInt>
+<IntensityStation><Name>水俣市牧ノ内＊</Name><Code>4320520</Code><Int>1</Int></IntensityStation>
+</City>
+<City><Name>上天草市</Name><Code>4321200</Code><MaxInt>1</MaxInt>
+<IntensityStation><Name>上天草市大矢野町</Name><Code>4321200</Code><Int>1</Int></IntensityStation>
+<IntensityStation><Name>上天草市姫戸町＊</Name><Code>4321235</Code><Int>1</Int></IntensityStation>
+</City>
+<City><Name>芦北町</Name><Code>4348200</Code><MaxInt>1</MaxInt>
+<IntensityStation><Name>芦北町芦北</Name><Code>4348201</Code><Int>1</Int></IntensityStation>
+</City>
+</Area>
+</Pref>
+<Pref><Name>長崎県</Name><Code>42</Code><MaxInt>1</MaxInt>
+<Area><Name>長崎県島原半島</Name><Code>732</Code><MaxInt>1</MaxInt>
+<City><Name>雲仙市</Name><Code>4221300</Code><MaxInt>1</MaxInt>
+<IntensityStation><Name>雲仙市小浜町雲仙</Name><Code>4221301</Code><Int>1</Int></IntensityStation>
+</City>
+<City><Name>南島原市</Name><Code>4221400</Code><MaxInt>1</MaxInt>
+<IntensityStation><Name>南島原市口之津町＊</Name><Code>4221420</Code><Int>1</Int></IntensityStation>
+</City>
+</Area>
+</Pref>
+</Observation>
+</Intensity>
+<Comments>
+<ForecastComment codeType="固定付加文">
+<Text>この地震による津波の心配はありません。</Text>
+<Code>0215</Code>
+</ForecastComment>
+<VarComment codeType="固定付加文">
+<Text>＊印は気象庁以外の震度観測点についての情報です。</Text>
+<Code>0262</Code>
+</VarComment>
+</Comments>
+</Body>
+</Report>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" lang="ja">
+  <title>高頻度（地震火山）</title>
+  <subtitle>JMAXML publishing feed</subtitle>
+  <updated>2026-11-30T14:40:10+09:00</updated>
+  <id>https://www.data.jma.go.jp/developer/xml/feed/eqvol.xml#short_1796017210</id>
+  <link rel="related" href="https://www.jma.go.jp/"/>
+  <link rel="self" href="https://www.data.jma.go.jp/developer/xml/feed/eqvol.xml"/>
+  <link rel="hub" href="http://alert-hub.appspot.com/"/>
+  <rights type="html"><![CDATA[
+<a href="https://www.jma.go.jp/jma/kishou/info/coment.html">利用規約</a>,
+<a href="https://www.jma.go.jp/jma/en/copyright.html">Terms of Use</a>
+]]></rights>
+  <!-- TRIMMED: only earthquake/tsunami entries kept; volcano entries removed -->
+  <entry>
+    <title>震源・震度に関する情報</title>
+    <id>https://www.data.jma.go.jp/developer/xml/data/20261130045647_0_VXSE53_270000.xml</id>
+    <updated>2026-11-30T04:56:47Z</updated>
+    <author>
+      <name>気象庁</name>
+    </author>
+    <link type="application/xml" href="https://www.data.jma.go.jp/developer/xml/data/20261130045647_0_VXSE53_270000.xml"/>
+    <content type="text">【震源・震度情報】３０日１３時５３分ころ、地震がありました。</content>
+  </entry>
+  <entry>
+    <title>津波警報・注意報・予報a</title>
+    <id>https://www.data.jma.go.jp/developer/xml/data/20261130040031_0_VTSE41_010000.xml</id>
+    <updated>2026-11-30T04:00:30Z</updated>
+    <author>
+      <name>気象庁</name>
+    </author>
+    <link type="application/xml" href="https://www.data.jma.go.jp/developer/xml/data/20261130040031_0_VTSE41_010000.xml"/>
+    <content type="text">【津波予報】津波予報（若干の海面変動）を発表しました。</content>
+  </entry>
+  <entry>
+    <title>震源・震度に関する情報</title>
+    <id>https://www.data.jma.go.jp/developer/xml/data/20261130035435_0_VXSE53_010000.xml</id>
+    <updated>2026-11-30T03:54:35Z</updated>
+    <author>
+      <name>気象庁</name>
+    </author>
+    <link type="application/xml" href="https://www.data.jma.go.jp/developer/xml/data/20261130035435_0_VXSE53_010000.xml"/>
+    <content type="text">【遠地地震に関する情報】３０日１２時０８分ころ、海外で規模の大きな地震がありました。</content>
+  </entry>
+  <entry>
+    <title>震源・震度に関する情報</title>
+    <id>https://www.data.jma.go.jp/developer/xml/data/20261130033357_0_VXSE53_010000.xml</id>
+    <updated>2026-11-30T03:33:57Z</updated>
+    <author>
+      <name>気象庁</name>
+    </author>
+    <link type="application/xml" href="https://www.data.jma.go.jp/developer/xml/data/20261130033357_0_VXSE53_010000.xml"/>
+    <content type="text">【遠地地震に関する情報】３０日１２時０８分ころ、海外で規模の大きな地震がありました。</content>
+  </entry>
+</feed>

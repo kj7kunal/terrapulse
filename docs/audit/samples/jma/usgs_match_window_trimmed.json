@@ -1,0 +1,333 @@
+{
+ "usgs_japan_m4.json": {
+  "metadata": {
+   "generated": 1796019362000,
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-23T00:00:00&endtime=2026-11-30T06:15:00&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=155&minmagnitude=4&orderby=time-asc",
+   "count": 13
+  },
+  "features": [
+   {
+    "id": "us6000ucy6",
+    "time": 1795430360320,
+    "updated": 1795486779029,
+    "mag": 4.7,
+    "magType": "mb",
+    "place": "52 km SW of Tyrma, Russia",
+    "ids": ",us6000ucy6,",
+    "sources": ",us,",
+    "status": "reviewed",
+    "coordinates": [
+     131.5672,
+     49.7598,
+     14.86
+    ]
+   },
+   {
+    "id": "us6000ud9h",
+    "time": 1795538461365,
+    "updated": 1795540418040,
+    "mag": 4.4,
+    "magType": "mb",
+    "place": "15 km SW of Kobayashi, Japan",
+    "ids": ",us6000ud9h,",
+    "sources": ",us,",
+    "status": "reviewed",
+    "coordinates": [
+     130.8637,
+     31.8911,
+     136.304
+    ]
+   },
+   {
+    "id": "us6000udef",
+    "time": 1795596436394,
+    "updated": 1795597440040,
+    "mag": 5.3,
+    "magType": "mww",
+    "place": "83 km ESE of Hengchun, Taiwan",
+    "ids": ",us6000udef,",
+    "sources": ",us,",
+    "status": "reviewed",
+    "coordinates": [
+     121.5241,
+     21.8162,
+     10
+    ]
+   },
+   {
+    "id": "us6000udeq",
+    "time": 1795600470779,
+    "updated": 1795601565040,
+    "mag": 4.2,
+    "magType": "mb",
+    "place": "Izu Islands, Japan region",
+    "ids": ",us6000udeq,",
+    "sources": ",us,",
+    "status": "reviewed",
+    "coordinates": [
+     138.7805,
+     29.9916,
+     432.459
+    ]
+   },
+   {
+    "id": "us6000udew",
+    "time": 1795601925642,
+    "updated": 1795602794040,
+    "mag": 4.3,
+    "magType": "mwr",
+    "place": "18 km SSW of Yonakuni, Japan",
+    "ids": ",us6000udew,",
+    "sources": ",us,",
+    "status": "reviewed",
+    "coordinates": [
+     122.9622,
+     24.3005,
+     46.912
+    ]
+   },
+   {
+    "id": "us6000udry",
+    "time": 1795721588628,
+    "updated": 1795722651040,
+    "mag": 5.1,
+    "magType": "mww",
+    "place": "Bonin Islands, Japan region",
+    "ids": ",us6000udry,",
+    "sources": ",us,",
+    "status": "reviewed",
+    "coordinates": [
+     141.2639,
+     28.3661,
+     84.59
+    ]
+   },
+   {
+    "id": "us6000ue0a",
+    "time": 1795816048211,
+    "updated": 1795820215040,
+    "mag": 4.5,
+    "magType": "mb",
+    "place": "Izu Islands, Japan region",
+    "ids": ",us6000ue0a,",
+    "sources": ",us,",
+    "status": "reviewed",
+    "coordinates": [
+     140.3307,
+     31.1518,
+     10
+    ]
+   },
+   {
+    "id": "us6000ue12",
+    "time": 1795825219976,
+    "updated": 1795826875040,
+    "mag": 4.4,
+    "magType": "mb",
+    "place": "Volcano Islands, Japan region",
+    "ids": ",us6000ue12,",
+    "sources": ",us,",
+    "status": "reviewed",
+    "coordinates": [
+     142.7746,
+     22.0658,
+     295.053
+    ]
+   },
+   {
+    "id": "us6000ue1p",
+    "time": 1795835308526,
+    "updated": 1795836143040,
+    "mag": 4.2,
+    "magType": "mb",
+    "place": "216 km NNW of Kuril’sk, Russia",
+    "ids": ",us6000ue1p,",
+    "sources": ",us,",
+    "status": "reviewed",
+    "coordinates": [
+     146.9156,
+     47.0585,
+     357.811
+    ]
+   },
+   {
+    "id": "us6000ue5a",
+    "time": 1795888286867,
+    "updated": 1795889720040,
+    "mag": 4.3,
+    "magType": "mb",
+    "place": "5 km NE of Imabetsu, Japan",
+    "ids": ",us6000ue5a,",
+    "sources": ",us,",
+    "status": "reviewed",
+    "coordinates": [
+     140.5379,
+     41.206,
+     166.345
+    ]
+   },
+   {
+    "id": "us6000ue69",
+    "time": 1795893935317,
+    "updated": 1795895016040,
+    "mag": 4.5,
+    "magType": "mb",
+    "place": "Bonin Islands, Japan region",
+    "ids": ",us6000ue69,",
+    "sources": ",us,",
+    "status": "reviewed",
+    "coordinates": [
+     143.6868,
+     26.2373,
+     10
+    ]
+   },
+   {
+    "id": "us6000ue7n",
+    "time": 1795906001214,
+    "updated": 1795914354040,
+    "mag": 4.4,
+    "magType": "mb",
+    "place": "19 km ENE of Kuji, Japan",
+    "ids": ",us6000ue7n,",
+    "sources": ",us,",
+    "status": "reviewed",
+    "coordinates": [
+     141.9897,
+     40.229,
+     55.482
+    ]
+   },
+   {
+    "id": "us6000ue97",
+    "time": 1795925831625,
+    "updated": 1795996414675,
+    "mag": 5,
+    "magType": "mww",
+    "place": "36 km WNW of Naha, Japan",
+    "ids": ",us6000ue97,",
+    "sources": ",us,",
+    "status": "reviewed",
+    "coordinates": [
+     127.3433,
+     26.3381,
+     38.294
+    ]
+   }
+  ]
+ },
+ "usgs_kam.json": {
+  "metadata": {
+   "generated": 1796019386000,
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-28T13:00:00&endtime=2026-11-28T13:30:00&minlatitude=45&maxlatitude=60&minlongitude=150&maxlongitude=170&minmagnitude=4",
+   "count": 1
+  },
+  "features": [
+   {
+    "id": "us6000ue3p",
+    "time": 1795871707475,
+    "updated": 1795958514425,
+    "mag": 6.7,
+    "magType": "mww",
+    "place": "62 km NNW of Yelizovo, Russia",
+    "ids": ",us6000ue3p,attp7rh7,usauto6000ue3p,aka2026xojvzn,",
+    "sources": ",us,at,usauto,ak,",
+    "status": "reviewed",
+    "coordinates": [
+     157.9928,
+     53.7048,
+     191
+    ]
+   }
+  ]
+ },
+ "usgs_aleut.json": {
+  "metadata": {
+   "generated": 1796019388000,
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-30T02:50:00&endtime=2026-11-30T03:30:00&minlatitude=45&maxlatitude=60&minlongitude=165&maxlongitude=185&minmagnitude=4",
+   "count": 5
+  },
+  "features": [
+   {
+    "id": "us6000ueek",
+    "time": 1796009307923,
+    "updated": 1796013860040,
+    "mag": 4,
+    "magType": "mb",
+    "place": "288 km ESE of Attu Station, Alaska",
+    "ids": ",aka2026xrigaf,us6000ueek,",
+    "sources": ",ak,us,",
+    "status": "reviewed",
+    "coordinates": [
+     176.9375,
+     51.6562,
+     10
+    ]
+   },
+   {
+    "id": "us6000ueej",
+    "time": 1796009082679,
+    "updated": 1796013159040,
+    "mag": 4.6,
+    "magType": "mb",
+    "place": "280 km ESE of Attu Station, Alaska",
+    "ids": ",aka2026xricsz,us6000ueej,",
+    "sources": ",ak,us,",
+    "status": "reviewed",
+    "coordinates": [
+     176.9232,
+     51.7895,
+     10
+    ]
+   },
+   {
+    "id": "us6000ueea",
+    "time": 1796008691468,
+    "updated": 1796016401956,
+    "mag": 5.4,
+    "magType": "mb",
+    "place": "284 km ESE of Attu Station, Alaska",
+    "ids": ",us6000ueea,aka2026xrhyco,",
+    "sources": ",us,ak,",
+    "status": "reviewed",
+    "coordinates": [
+     176.7658,
+     51.5397,
+     19.348
+    ]
+   },
+   {
+    "id": "us6000uee7",
+    "time": 1796008370907,
+    "updated": 1796015937733,
+    "mag": 6,
+    "magType": "mb",
+    "place": "287 km ESE of Attu Station, Alaska",
+    "ids": ",us6000uee7,aka2026xrhsko,",
+    "sources": ",us,ak,",
+    "status": "reviewed",
+    "coordinates": [
+     177.1265,
+     51.9239,
+     10
+    ]
+   },
+   {
+    "id": "us6000uee5",
+    "time": 1796008061480,
+    "updated": 1796017637040,
+    "mag": 7.4,
+    "magType": "mww",
+    "place": "295 km ESE of Attu Station, Alaska",
+    "ids": ",attpaoox,us6000uee5,aka2026xrhoeg,",
+    "sources": ",at,us,ak,",
+    "status": "reviewed",
+    "coordinates": [
+     177.1494,
+     51.7693,
+     10
+    ]
+   }
+  ]
+ }
+}
