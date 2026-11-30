@@ -1,0 +1,5 @@
+#EventID|Time|Latitude|Longitude|Depth/km|Author|Catalog|Contributor|ContributorID|MagType|Magnitude|MagAuthor|EventLocationName|EventType
+642558948|2024-11-26T13:47:03.954|36.9826|136.3955|9.5|ISC|ISC|ISC|640129464|MW|6.21|GCMT|Near west coast of eastern Honshu|earthquake
+642628767|2024-12-05T18:44:21.812|40.3529|-124.9987|10.0|NEIC|NEIC|NEIC|637753694|MW|7.01|GCMT|Near coast of northern California|earthquake
+642634583|2024-12-08T10:25:01.000|48.8000|152.4000|227.3|PTWC|PTWC|PTWC|637532349|MW|6.04|GCMT|Kuril Islands|earthquake
+642664135|2024-12-08T18:48:32.465|-37.7219|179.7167|33.0|WEL|WEL|WEL|638488368|mb|4.10|IDC|Off east coast of North Island|earthquake
