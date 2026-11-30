@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import type { EventsResponse } from '../../shared/contract'
-import { fetchEvents } from './api'
+import { BusyError, fetchEvents } from './api'
 import { advancePlayhead } from './playback'
 import { usePlayback } from '../store'
 
@@ -66,19 +66,32 @@ export interface EventsState {
   retry: () => void
 }
 
+const DEBOUNCE_MS = 400
+const BUSY_RETRY_MS = 5000
+
 export function useEvents(start: number, end: number, minmag: number): EventsState {
   const [state, setState] = useState<Omit<EventsState, 'retry'>>({ status: 'loading', data: null, mock: false, error: null })
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     const ac = new AbortController()
+    let timer = 0
+    let autoRetried = false
     setState({ status: 'loading', data: null, mock: false, error: null })
-    fetchEvents(start, end, minmag, ac.signal).then(
-      (r) => setState({ status: 'ok', data: r.data, mock: r.mock, error: null }),
-      (e: unknown) => {
-        if (!ac.signal.aborted) setState({ status: 'error', data: null, mock: false, error: e instanceof Error ? e.message : String(e) })
-      },
-    )
-    return () => ac.abort()
+    const run = () => {
+      fetchEvents(start, end, minmag, ac.signal).then(
+        (r) => setState({ status: 'ok', data: r.data, mock: r.mock, error: null }),
+        (e: unknown) => {
+          if (ac.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) return
+          setState({ status: 'error', data: null, mock: false, error: e instanceof Error ? e.message : String(e) })
+          if (e instanceof BusyError && !autoRetried) {
+            autoRetried = true
+            timer = window.setTimeout(run, BUSY_RETRY_MS)
+          }
+        },
+      )
+    }
+    timer = window.setTimeout(run, DEBOUNCE_MS)
+    return () => { window.clearTimeout(timer); ac.abort() }
   }, [start, end, minmag, attempt])
   const retry = useCallback(() => setAttempt((a) => a + 1), [])
   return { ...state, retry }

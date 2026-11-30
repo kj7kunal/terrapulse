@@ -31,6 +31,8 @@ export function prepare(data: EventsResponse): Prepared {
   return { times: e.t, bands, byId, fc: { type: 'FeatureCollection', features } }
 }
 
+export class BusyError extends Error {}
+
 export interface FetchResult { data: EventsResponse; mock: boolean }
 
 /** GET /api/events. In dev, falls back to a local mock while the API is not there yet (or with ?mock=1). */
@@ -60,6 +62,7 @@ export async function fetchEvents(start: number, end: number, minmag: number, si
     throw new Error(`HTTP ${res.status}`)
   }
   const body = (await res.json()) as EventsResponse | ApiError
+  if (res.status === 503 && 'error' in body) throw new BusyError(body.error)
   if (!res.ok || 'error' in body) throw new Error('error' in body ? body.error : `HTTP ${res.status}`)
   return { data: sliceToWindow(body, start, end), mock: false }
 }
