@@ -36,7 +36,7 @@ export class BusyError extends Error {}
 export interface FetchResult { data: EventsResponse; mock: boolean }
 
 /** GET /api/events. In dev, falls back to a local mock while the API is not there yet (or with ?mock=1). */
-export async function fetchEvents(start: number, end: number, minmag: number, signal: AbortSignal): Promise<FetchResult> {
+export async function fetchEvents(start: number, end: number, minmag: number, bbox: string | null, signal: AbortSignal): Promise<FetchResult> {
   const useMock = async (): Promise<FetchResult> => {
     const { mockEvents } = await import('./mock')
     return { data: mockEvents(start, end, minmag), mock: true }
@@ -49,6 +49,7 @@ export async function fetchEvents(start: number, end: number, minmag: number, si
     end: isoDateUTC(Math.ceil(end / DAY_MS) * DAY_MS),
     minmag: String(minmag),
   })
+  if (bbox) qs.set('bbox', bbox)
   let res: Response
   try {
     res = await fetch(`/api/events?${qs}`, { signal })

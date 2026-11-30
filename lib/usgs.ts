@@ -1,6 +1,7 @@
 import type { EventColumns } from '../shared/contract.ts'
 
-export interface Query { start: string; end: string; minmag: number }
+export type Bbox = [number, number, number, number] // west, south, east, north (degrees); east may exceed 180 across the dateline
+export interface Query { start: string; end: string; minmag: number; bbox?: Bbox }
 export interface NormalizedQuery { query: Query; requestedMinmag: number }
 export type Fetch = (url: string, init?: { headers?: Record<string, string> }) => Promise<Response>
 
@@ -12,6 +13,22 @@ export class UpstreamError extends Error {
 const DAY = 86_400_000
 const MIN_START = '1900-01-01'
 const FDSN = 'https://earthquake.usgs.gov/fdsnws/event/1/query'
+/** Max events we ask USGS for in one query; the magnitude threshold rises until the count fits. */
+export const EVENT_BUDGET = 20000
+
+const DAY_MS = 86_400_000
+/**
+ * Starting magnitude for GLOBAL queries (no bbox) on long windows. USGS needs ~4.7 s and 13 MB for
+ * global 10-year M5 but ~2.3 s and 3.7 MB for M5.5 (measured 2026-11-30), so long global windows
+ * start higher. Area (bbox) queries start at the requested magnitude. The adaptive step-up still applies.
+ */
+export function globalStartMinmag(q: Query): number {
+  if (q.bbox) return q.minmag
+  const years = (Date.parse(q.end) - Date.parse(q.start)) / DAY_MS / 365.25
+  const prior = years > 5 ? 5.5 : years > 1 ? 5.0 : 2.5
+  return Math.max(q.minmag, prior)
+}
+const GRID = 5
 const USER_AGENT = 'TerraPulse/0.1 (hobby project)'
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
@@ -24,15 +41,30 @@ function parseDay(s: string, name: string): number {
 const day = (ms: number) => new Date(ms).toISOString().slice(0, 10)
 const addYears = (ms: number, n: number) => { const d = new Date(ms); d.setUTCFullYear(d.getUTCFullYear() + n); return d.getTime() }
 
-export function magFloor(startMs: number, endMs: number): number {
-  if (endMs <= addYears(startMs, 1)) return 4.0
-  if (endMs <= addYears(startMs, 10)) return 5.0
-  if (endMs <= addYears(startMs, 50)) return 6.0
-  return 6.5
+const quantLo = (v: number) => Math.floor(v / GRID) * GRID
+const quantHi = (v: number) => Math.ceil(v / GRID) * GRID
+
+/** Parses "west,south,east,north"; quantizes outward to a 5 degree grid. East < west means the box crosses the dateline (east + 360). */
+export function parseBbox(raw: string): Bbox {
+  const parts = raw.split(',')
+  if (parts.length !== 4 || parts.some((p) => p.trim() === '')) throw new QueryError('bbox must be west,south,east,north')
+  const [w, s, e0, n] = parts.map(Number)
+  if (![w, s, e0, n].every(Number.isFinite)) throw new QueryError('bbox values must be numbers')
+  if (s < -90 || s > 90 || n < -90 || n > 90) throw new QueryError('bbox latitude must be within [-90, 90]')
+  if (!(s < n)) throw new QueryError('bbox south must be less than north')
+  if (w < -180 || w > 180) throw new QueryError('bbox west must be within [-180, 180]')
+  if (e0 < -180 || e0 > 360) throw new QueryError('bbox east must be within [-180, 360]')
+  const e = e0 < w ? e0 + 360 : e0
+  if (e > 360) throw new QueryError('bbox east must be within [-180, 360]')
+  if (e === w) throw new QueryError('bbox west and east must differ')
+  const south = Math.max(-90, quantLo(s)), north = Math.min(90, quantHi(n))
+  const west = quantLo(w), east = quantHi(e)
+  if (east - west >= 360) return [-180, south, 180, north]
+  return [west, south, east, north]
 }
 
 export function normalizeQuery(
-  params: { start?: string | null; end?: string | null; minmag?: string | number | null },
+  params: { start?: string | null; end?: string | null; minmag?: string | number | null; bbox?: string | null },
   now: Date = new Date(),
 ): NormalizedQuery {
   const tomorrow = Math.floor(now.getTime() / DAY) * DAY + DAY
@@ -49,8 +81,9 @@ export function normalizeQuery(
     if (!Number.isFinite(req)) throw new QueryError('minmag must be a number')
   }
   const requestedMinmag = Math.min(9, Math.max(2.5, Math.round(req * 2) / 2))
-  const minmag = Math.max(requestedMinmag, magFloor(start, end))
-  return { query: { start: day(start), end: day(end), minmag }, requestedMinmag }
+  const query: Query = { start: day(start), end: day(end), minmag: requestedMinmag }
+  if (params.bbox) query.bbox = parseBbox(params.bbox)
+  return { query, requestedMinmag }
 }
 
 interface Feature {
@@ -59,11 +92,11 @@ interface Feature {
   geometry?: { coordinates?: Array<number | null> } | null
 }
 
-export function buildUrl(start: string, end: string, minmag: number): string {
-  return `${FDSN}?format=geojson&eventtype=earthquake&orderby=time-asc&starttime=${start}&endtime=${end}&minmagnitude=${minmag}`
-}
+const bboxParams = (b?: Bbox) => (b ? `&minlatitude=${b[1]}&maxlatitude=${b[3]}&minlongitude=${b[0]}&maxlongitude=${b[2]}` : '')
 
-const iso = (ms: number) => new Date(ms).toISOString().slice(0, 19)
+export function buildUrl(start: string, end: string, minmag: number, bbox?: Bbox): string {
+  return `${FDSN}?format=geojson&eventtype=earthquake&orderby=time-asc&starttime=${start}&endtime=${end}&minmagnitude=${minmag}${bboxParams(bbox)}`
+}
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
@@ -78,24 +111,22 @@ async function request(url: string, f: Fetch): Promise<Response> {
   return f(url, init)
 }
 
-async function fetchChunk(start: string, end: string, minmag: number, f: Fetch): Promise<Feature[]> {
-  const res = await request(buildUrl(start, end, minmag), f)
-  if (res.ok) {
-    const body = (await res.json()) as { features?: Feature[] }
-    return body.features ?? []
-  }
+/** Thrown by `queryOnce` when USGS refuses a query for matching more than the search limit. */
+class OverLimit extends Error { constructor(readonly total: number) { super('over limit') } }
+
+async function queryOnce(q: Query, minmag: number, f: Fetch): Promise<Feature[]> {
+  const res = await request(buildUrl(q.start, q.end, minmag, q.bbox), f)
+  if (res.ok) return ((await res.json()) as { features?: Feature[] }).features ?? []
   const text = await res.text().catch(() => '')
   if (res.status === 400 && text.includes('exceeds search limit')) {
-    const s = Date.parse(start.length === 10 ? `${start}T00:00:00Z` : `${start}Z`)
-    const e = Date.parse(end.length === 10 ? `${end}T00:00:00Z` : `${end}Z`)
-    const mid = Math.floor((s + e) / 2 / 1000) * 1000
-    if (mid <= s || mid >= e) throw new UpstreamError('USGS result limit exceeded on an indivisible window', 400)
-    const a = await fetchChunk(start, iso(mid), minmag, f)
-    const b = await fetchChunk(iso(mid), end, minmag, f)
-    return a.concat(b)
+    const n = Number(/(\d+)\s+matching events exceeds search limit/.exec(text)?.[1])
+    if (!Number.isFinite(n)) throw new UpstreamError('USGS over-limit response not understood', 400)
+    throw new OverLimit(n)
   }
   throw new UpstreamError(`USGS returned HTTP ${res.status}`, res.status)
 }
+
+const floorHalf = (x: number) => Math.floor(x * 2) / 2
 
 export function toColumns(features: Feature[]): EventColumns {
   const byId = new Map<string, Feature>()
@@ -121,6 +152,23 @@ export function toColumns(features: Feature[]): EventColumns {
   return cols
 }
 
-export async function fetchEvents(query: Query, fetchImpl: Fetch = fetch as Fetch): Promise<EventColumns> {
-  return toColumns(await fetchChunk(query.start, query.end, query.minmag, fetchImpl))
+/**
+ * Fetches at the requested magnitude (one request when it fits USGS's limit). When USGS reports N matching events
+ * over the limit, raises the threshold by the Gutenberg-Richter estimate (b about 1: +1 magnitude is about 10x
+ * fewer events), floored to 0.5 and at least +0.5, then adds +0.5 per further over-limit reply, at most 3 times.
+ * Clamped to M9.
+ */
+export async function fetchEvents(query: Query, fetchImpl: Fetch = fetch as Fetch): Promise<{ events: EventColumns; minmag: number }> {
+  const start = globalStartMinmag(query)
+  let m = start
+  let extra = 0
+  for (;;) {
+    try {
+      return { events: toColumns(await queryOnce(query, m, fetchImpl)), minmag: m }
+    } catch (e) {
+      if (!(e instanceof OverLimit) || m >= 9 || (m !== start && extra >= 3)) throw e instanceof OverLimit ? new UpstreamError('USGS result limit exceeded', 400) : e
+      if (m === start) m = Math.min(9, m + Math.max(0.5, floorHalf(Math.log10(e.total / EVENT_BUDGET))))
+      else { m = Math.min(9, m + 0.5); extra++ }
+    }
+  }
 }

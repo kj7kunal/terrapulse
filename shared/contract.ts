@@ -16,7 +16,7 @@ export interface EventColumns {
 export interface EventsResponse {
   source: 'USGS ComCat'
   generatedAt: string   // ISO UTC time the API fetched USGS
-  query: { start: string; end: string; minmag: number } // effective query (after quantization and floors)
+  query: { start: string; end: string; minmag: number; bbox?: [number, number, number, number] } // effective query: adaptive minmag; bbox [west, south, east, north] quantized outward to 5 degrees (east may exceed 180 across the dateline)
   requestedMinmag: number
   count: number
   events: EventColumns  // sorted by t ascending

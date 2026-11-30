@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 import { AboutDialog } from './components/AboutDialog'
 import { DetailPanel } from './components/DetailPanel'
@@ -10,7 +10,7 @@ import { t } from './i18n'
 import { prepare } from './lib/api'
 import { useEvents, useNow, usePlaybackLoop, usePrefersReducedMotion } from './lib/hooks'
 import { relativeTime } from './lib/time'
-import { ceilMinute, resolveWindow, useUrlState, type RangePreset } from './lib/url'
+import { ceilMinute, formatBbox, resolveWindow, useUrlState, type Bbox, type RangePreset } from './lib/url'
 import { restartPlayback, stepPlayback, togglePlay, usePlayback } from './store'
 
 const NO_TIMES: number[] = []
@@ -21,12 +21,13 @@ export function App() {
   const now = useNow(30_000)
   const [anchor, setAnchor] = useState(() => ceilMinute(Date.now()))
   const [aboutOpen, setAboutOpen] = useState(false)
+  const boundsRef = useRef<(() => Bbox) | null>(null)
 
   const { start, end } = useMemo(
     () => resolveWindow(url.range, url.start, url.end, anchor),
     [url.range, url.start, url.end, anchor],
   )
-  const events = useEvents(start, end, url.minmag)
+  const events = useEvents(start, end, url.minmag, url.bbox)
   const data = events.data
   const prepared = useMemo(() => (data ? prepare(data) : null), [data])
   const histTimes = useMemo(() => {
@@ -77,6 +78,11 @@ export function App() {
   }
   const onCustom = (s: string, e: string) => setUrl({ range: 'custom', start: s, end: e })
 
+  const showSmaller = () => {
+    const b = boundsRef.current?.()
+    if (b) setUrl({ bbox: b.join(',') })
+  }
+
   const effective = data?.query.minmag ?? url.minmag
   const requested = data?.requestedMinmag ?? url.minmag
   const empty = events.status === 'ok' && histTimes.length === 0
@@ -88,7 +94,7 @@ export function App() {
         <MapView
           fc={prepared?.fc ?? null} times={prepared?.times ?? NO_TIMES} span={end - start}
           depth={url.depth} region={url.region} view={url.view} selectedId={url.event}
-          reduced={reduced} onSelect={selectEvent} fade={url.fade} minmag={effective} windowMs={end - start}
+          reduced={reduced} bbox={url.bbox} boundsRef={boundsRef} onSelect={selectEvent} fade={url.fade} minmag={effective} windowMs={end - start}
         />
         <div className="notices" aria-live="polite">
           {events.status === 'loading' && (
@@ -103,7 +109,16 @@ export function App() {
           )}
           {empty && <div className="chip">{t('state.empty', { minmag: effective })}</div>}
           {data && effective > requested && (
-            <div className="card note" role="note">{t('threshold.note', { effective, requested })}</div>
+            <div className="card note" role="note">
+              <p>{t('threshold.note', { effective, requested })}</p>
+              <button type="button" className="btn small" onClick={showSmaller}>{t('area.showSmaller')}</button>
+            </div>
+          )}
+          {url.bbox && (
+            <div className="chip area">
+              <span>{t('area.chip', { bounds: formatBbox(url.bbox) })}</span>
+              <button type="button" className="link" onClick={() => setUrl({ bbox: null })}>{t('area.clear')}</button>
+            </div>
           )}
           {events.mock && <div className="chip mock">{t('state.mock')}</div>}
         </div>

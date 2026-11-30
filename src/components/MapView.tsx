@@ -5,13 +5,15 @@ import {
 } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import 'maplibre-gl/dist/maplibre-gl.css'
+import type { FeatureCollection } from 'geojson'
 import type { QuakeCollection } from '../lib/api'
 import { CLICK_MIN_FACTOR, fadeOpacity, lifetimes } from '../lib/fade'
 import { HIGHLIGHT_FRACTION, clamp, visibleCount } from '../lib/playback'
 import { DEPTH_STYLE, MAG_BASE, MAG_MAX, MAG_MIN, MAG_MIN_RADIUS, type DepthBand } from '../lib/quake'
 import { regionById } from '../lib/regions'
-import type { DepthFilter, ViewMode } from '../lib/url'
+import type { Bbox, DepthFilter, ViewMode } from '../lib/url'
 import { usePlayback } from '../store'
+import { viewToBbox } from '../lib/url'
 
 // maplibre-gl 6 resolves its worker next to its own module URL, which breaks once Vite
 // pre-bundles or bundles it. Point it at the worker file explicitly (works in dev and build).
@@ -20,7 +22,9 @@ setWorkerUrl(workerUrl)
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/dark'
 const SRC = 'quakes'
 const LAYERS = ['quakes', 'quakes-recent', 'quakes-selected'] as const
+const BBOX_SRC = 'area'
 const EMPTY: QuakeCollection = { type: 'FeatureCollection', features: [] }
+const EMPTY_LINE: FeatureCollection = { type: 'FeatureCollection', features: [] }
 
 const byBand = (pick: (b: DepthBand) => string | number) =>
   ['match', ['get', 'band'], 'shallow', pick('shallow'), 'intermediate', pick('intermediate'), 'deep', pick('deep'), pick('unknown')] as ExpressionSpecification
@@ -77,10 +81,13 @@ interface Props {
   fade: boolean
   minmag: number
   windowMs: number
+  bbox: string | null
+  /** Filled with a function that reads the current view as an API bbox. */
+  boundsRef: { current: (() => Bbox) | null }
   onSelect: (id: string) => void
 }
 
-export function MapView({ fc, times, span, depth, region, view, selectedId, reduced, fade, minmag, windowMs, onSelect }: Props) {
+export function MapView({ fc, times, span, depth, region, view, selectedId, reduced, fade, minmag, windowMs, bbox, boundsRef, onSelect }: Props) {
   const container = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MlMap | null>(null)
   const onSelectRef = useRef(onSelect)
@@ -142,6 +149,11 @@ export function MapView({ fc, times, span, depth, region, view, selectedId, redu
           'circle-stroke-width': 2,
         },
       })
+      map.addSource(BBOX_SRC, { type: 'geojson', data: EMPTY_LINE })
+      map.addLayer({
+        id: BBOX_SRC, type: 'line', source: BBOX_SRC,
+        paint: { 'line-color': '#b4bfcc', 'line-width': 1.5, 'line-dasharray': [3, 3] },
+      })
       setReady(true)
     })
     // Pick the visible marker closest to the click, with a small tolerance for touch.
@@ -163,7 +175,12 @@ export function MapView({ fc, times, span, depth, region, view, selectedId, redu
     map.on('mouseenter', 'quakes', () => { map.getCanvas().style.cursor = 'pointer' })
     map.on('mouseleave', 'quakes', () => { map.getCanvas().style.cursor = '' })
     mapRef.current = map
+    boundsRef.current = () => {
+      const b = map.getBounds()
+      return viewToBbox(b.getWest(), b.getSouth(), b.getEast(), b.getNorth())
+    }
     return () => {
+      boundsRef.current = null
       map.remove()
       mapRef.current = null
       setReady(false)
@@ -217,6 +234,15 @@ export function MapView({ fc, times, span, depth, region, view, selectedId, redu
     if (!ready || !map) return
     for (const id of ['quakes', 'quakes-recent'] as const) map.setFilter(id, depthFilter(depth))
   }, [ready, depth])
+
+  // Area outline (muted dashed line); empty when no bbox is set.
+  useEffect(() => {
+    const map = mapRef.current
+    if (!ready || !map) return
+    const src = map.getSource(BBOX_SRC) as GeoJSONSource
+    const p = bbox?.split(',').map(Number)
+    src.setData(p ? { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [[p[0], p[1]], [p[2], p[1]], [p[2], p[3]], [p[0], p[3]], [p[0], p[1]]] } } : EMPTY_LINE)
+  }, [ready, bbox])
 
   useEffect(() => {
     const map = mapRef.current

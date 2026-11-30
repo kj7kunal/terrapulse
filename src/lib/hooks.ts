@@ -69,7 +69,7 @@ export interface EventsState {
 const DEBOUNCE_MS = 400
 const BUSY_RETRY_MS = 5000
 
-export function useEvents(start: number, end: number, minmag: number): EventsState {
+export function useEvents(start: number, end: number, minmag: number, bbox: string | null = null): EventsState {
   const [state, setState] = useState<Omit<EventsState, 'retry'>>({ status: 'loading', data: null, mock: false, error: null })
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
@@ -78,7 +78,7 @@ export function useEvents(start: number, end: number, minmag: number): EventsSta
     let autoRetried = false
     setState({ status: 'loading', data: null, mock: false, error: null })
     const run = () => {
-      fetchEvents(start, end, minmag, ac.signal).then(
+      fetchEvents(start, end, minmag, bbox, ac.signal).then(
         (r) => setState({ status: 'ok', data: r.data, mock: r.mock, error: null }),
         (e: unknown) => {
           if (ac.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) return
@@ -92,7 +92,7 @@ export function useEvents(start: number, end: number, minmag: number): EventsSta
     }
     timer = window.setTimeout(run, DEBOUNCE_MS)
     return () => { window.clearTimeout(timer); ac.abort() }
-  }, [start, end, minmag, attempt])
+  }, [start, end, minmag, bbox, attempt])
   const retry = useCallback(() => setAttempt((a) => a + 1), [])
   return { ...state, retry }
 }

@@ -94,6 +94,8 @@ input[aria-invalid="true"] { border-color: rgba(240, 163, 94, 0.6); }
   background: var(--overlay); border: 1px solid var(--border); border-radius: 999px; font-size: 12.5px;
   backdrop-filter: blur(6px); box-shadow: var(--shadow);
 }
+.chip.area { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; border-style: dashed; color: var(--muted); }
+.btn.small { padding: 3px 10px; font-size: 12.5px; margin-top: 8px; }
 .chip.mock { color: var(--muted); border-style: dashed; }
 .card { background: var(--overlay); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; font-size: 12.5px; backdrop-filter: blur(6px); box-shadow: var(--shadow); display: grid; gap: 6px; justify-items: start; }
 .card.note { border-left: 3px solid var(--accent); color: var(--text); }

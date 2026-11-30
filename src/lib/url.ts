@@ -25,15 +25,53 @@ export interface UrlState {
   view: ViewMode
   event: string | null
   fade: boolean
+  bbox: string | null // "west,south,east,north" in degrees on a 5 degree grid; east may exceed 180 across the dateline
 }
 
 export const DEFAULT_STATE: UrlState = {
   region: DEFAULT_REGION, range: '30d', start: null, end: null, minmag: 5,
-  depth: 'all', tz: 'local', view: 'map', event: null, fade: false,
+  depth: 'all', tz: 'local', view: 'map', event: null, fade: false, bbox: null,
 }
 
 function oneOf<T extends string>(v: string | null, allowed: readonly T[], fallback: T): T {
   return v != null && (allowed as readonly string[]).includes(v) ? (v as T) : fallback
+}
+
+export type Bbox = [number, number, number, number]
+const GRID = 5
+
+/** Canonical "w,s,e,n" string, or null when absent or invalid (same ranges the API accepts). */
+export function parseBbox(raw: string | null): string | null {
+  if (!raw) return null
+  const p = raw.split(',')
+  if (p.length !== 4 || p.some((x) => x.trim() === '')) return null
+  const [w, s, e, n] = p.map(Number)
+  if (![w, s, e, n].every(Number.isFinite)) return null
+  if (s < -90 || n > 90 || !(s < n) || w < -180 || w > 180 || e <= w || e > 360) return null
+  return [w, s, e, n].join(',')
+}
+
+/** Map view bounds to an API bbox: longitudes normalised so west < east (east + 360 if it wraps), outward to the 5 degree grid. */
+export function viewToBbox(west: number, south: number, east: number, north: number): Bbox {
+  const s = Math.max(-90, Math.floor(south / GRID) * GRID)
+  const n = Math.min(90, Math.ceil(north / GRID) * GRID)
+  const width = east - west
+  if (width >= 360) return [-180, s, 180, n]
+  const w = ((((west + 180) % 360) + 360) % 360) - 180
+  const e = w + width
+  if (e > 360) return [-180, s, 180, n] // too wide to express in one box: a superset
+  const w5 = Math.floor(w / GRID) * GRID
+  const e5 = Math.ceil(e / GRID) * GRID
+  return e5 - w5 >= 360 ? [-180, s, 180, n] : [w5, s, e5, n]
+}
+
+const hemi = (v: number, pos: string, neg: string) => `${Math.abs(v)}°${v < 0 ? neg : pos}`
+const wrapLon = (v: number) => (v > 180 ? v - 360 : v)
+
+/** Short label like "10°W–30°E, 35°N–60°N". */
+export function formatBbox(bbox: string): string {
+  const [w, s, e, n] = bbox.split(',').map(Number)
+  return `${hemi(wrapLon(w), 'E', 'W')}–${hemi(wrapLon(e), 'E', 'W')}, ${hemi(s, 'N', 'S')}–${hemi(n, 'N', 'S')}`
 }
 
 export function parseUrlState(search: string): UrlState {
@@ -55,6 +93,7 @@ export function parseUrlState(search: string): UrlState {
     view: oneOf<ViewMode>(q.get('view'), ['map', 'globe'], DEFAULT_STATE.view),
     event: q.get('event') || null,
     fade: q.get('fade') === '1',
+    bbox: parseBbox(q.get('bbox')),
   }
 }
 
