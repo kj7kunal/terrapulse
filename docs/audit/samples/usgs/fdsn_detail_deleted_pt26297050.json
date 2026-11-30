@@ -1,0 +1,61 @@
+{
+ "type": "Feature",
+ "properties": {
+  "mag": 7,
+  "place": null,
+  "time": 1792807740000,
+  "updated": 1793027071252,
+  "tz": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pt26297050",
+  "felt": null,
+  "cdi": null,
+  "mmi": null,
+  "alert": null,
+  "status": "deleted",
+  "tsunami": 0,
+  "sig": 0,
+  "net": "pt",
+  "code": "26297050",
+  "ids": ",pt26297050,",
+  "sources": ",pt,",
+  "types": null,
+  "nst": null,
+  "dmin": null,
+  "rms": null,
+  "gap": null,
+  "magType": null,
+  "type": "",
+  "title": "M 7.0 - ",
+  "products": {
+   "origin": [
+    {
+     "indexid": 28734920,
+     "indexTime": 1793027076634,
+     "id": "urn:usgs-product:pt:origin:pt26297050:1793027071252",
+     "type": "origin",
+     "code": "pt26297050",
+     "source": "pt",
+     "updateTime": 1793027071252,
+     "status": "DELETE",
+     "properties": {
+      "eventsource": "pt",
+      "eventsourcecode": "26297050",
+      "pdl-client-version": "Version 3.6.0 2026-08-20",
+      "senderemail": "jsigala@usgs.gov"
+     },
+     "preferredWeight": 6,
+     "contents": []
+    }
+   ]
+  }
+ },
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   139.9,
+   28,
+   473
+  ]
+ },
+ "id": "pt26297050"
+}

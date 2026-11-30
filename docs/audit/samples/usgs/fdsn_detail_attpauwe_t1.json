@@ -1,0 +1,192 @@
+{
+ "type": "Feature",
+ "properties": {
+  "mag": 5.5,
+  "place": "274 km SSE of Attu Station, Alaska",
+  "time": 1796016110000,
+  "updated": 1796018516260,
+  "tz": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/attpauwe",
+  "felt": null,
+  "cdi": null,
+  "mmi": null,
+  "alert": null,
+  "status": "automatic",
+  "tsunami": 1,
+  "sig": 465,
+  "net": "at",
+  "code": "tpauwe",
+  "ids": ",attpauwe,",
+  "sources": ",at,",
+  "types": ",event-sequence,impact-link,oaf,origin,",
+  "nst": 47,
+  "dmin": 0.01616968,
+  "rms": 1.02,
+  "gap": 87,
+  "magType": "mb",
+  "type": "earthquake",
+  "title": "M 5.5 - 274 km SSE of Attu Station, Alaska",
+  "products": {
+   "event-sequence": [
+    {
+     "indexid": 28838908,
+     "indexTime": 1796018519022,
+     "id": "urn:usgs-product:us:event-sequence:attpauwe:1796018516260",
+     "type": "event-sequence",
+     "code": "attpauwe",
+     "source": "us",
+     "updateTime": 1796018516260,
+     "status": "UPDATE",
+     "properties": {
+      "circle-latitude": "50.798",
+      "circle-longitude": "175.409",
+      "circle-radiuskm": "10.0",
+      "endtime": "2027-11-30T05:51:50.000Z",
+      "eventsource": "at",
+      "eventsourcecode": "tpauwe",
+      "eventtime": "2026-11-30T05:21:50.000Z",
+      "generated-by": "USGS Aftershock Forecasting System 1.06.1876",
+      "maximum-latitude": "50.8879928",
+      "maximum-longitude": "175.5513811",
+      "minimum-latitude": "50.7080072",
+      "minimum-longitude": "175.2666189",
+      "region-type": "circle",
+      "sequence-type": "sequence",
+      "starttime": "2026-10-31T05:21:50.000Z",
+      "title": "M 5.5 - 274 km SSE of Attu Station, Alaska Sequence"
+     },
+     "preferredWeight": 3,
+     "contents": []
+    }
+   ],
+   "impact-link": [
+    {
+     "indexid": 28838817,
+     "indexTime": 1796016660803,
+     "id": "urn:usgs-product:at:impact-link:attpauwe_tsunamilinks01:1796016656558",
+     "type": "impact-link",
+     "code": "attpauwe_tsunamilinks01",
+     "source": "at",
+     "updateTime": 1796016656558,
+     "status": "UPDATE",
+     "properties": {
+      "addon-code": "tsunamilinks01",
+      "addon-type": "LinkURL",
+      "eventsource": "at",
+      "eventsourcecode": "tpauwe",
+      "pdl-client-version": "Version 3.5.1 2025-07-30",
+      "status": "UPDATE",
+      "text": "1-Tsunami Information Statement from the NTWC",
+      "url": "https://www.tsunami.gov/events/PAAQ/2026/11/30/tpauwe/1/WEAK53/WEAK53.txt"
+     },
+     "preferredWeight": 6,
+     "contents": []
+    }
+   ],
+   "oaf": [
+    {
+     "indexid": 28838909,
+     "indexTime": 1796018521375,
+     "id": "urn:usgs-product:us:oaf:attpauwe:1796018516260",
+     "type": "oaf",
+     "code": "attpauwe",
+     "source": "us",
+     "updateTime": 1796018516260,
+     "status": "UPDATE",
+     "properties": {
+      "eventsource": "at",
+      "eventsourcecode": "tpauwe"
+     },
+     "preferredWeight": 3,
+     "contents": {
+      "forecast.json": {
+       "contentType": "application/json",
+       "lastModified": 1796018516000,
+       "length": 15283,
+       "url": "https://earthquake.usgs.gov/product/oaf/attpauwe/us/1796018516260/forecast.json",
+       "sha256": "6U3LfV6+rr3rGIBGJQptQtbO00A6FJdYQGQMgWQuGp0="
+      },
+      "contents.xml": {
+       "contentType": "application/xml",
+       "lastModified": 1796018516000,
+       "length": 484,
+       "url": "https://earthquake.usgs.gov/product/oaf/attpauwe/us/1796018516260/contents.xml",
+       "sha256": "WxSgr1+JHE2db4kdz+Ww5L32eCkwWw51TeU2QauaRhY="
+      },
+      "forecast_data.json": {
+       "contentType": "application/json",
+       "lastModified": 1796018516000,
+       "length": 19635,
+       "url": "https://earthquake.usgs.gov/product/oaf/attpauwe/us/1796018516260/forecast_data.json",
+       "sha256": "MbrVac3NAmVx40Ttn9rCqPU/IziD6MLk+ex/ftXHlLA="
+      }
+     }
+    }
+   ],
+   "origin": [
+    {
+     "indexid": 28838816,
+     "indexTime": 1796016643391,
+     "id": "urn:usgs-product:at:origin:attpauwe:1796016110000",
+     "type": "origin",
+     "code": "attpauwe",
+     "source": "at",
+     "updateTime": 1796016110000,
+     "status": "UPDATE",
+     "properties": {
+      "azimuthal-gap": "87",
+      "depth": "31",
+      "evaluation-status": "preliminary",
+      "event-type": "earthquake",
+      "eventParametersPublicID": "quakeml:at.anss.org/eventParameters/tpauwe/1362510261285",
+      "eventsource": "at",
+      "eventsourcecode": "tpauwe",
+      "eventtime": "2026-11-30T05:21:50.000Z",
+      "latitude": "50.798",
+      "longitude": "175.409",
+      "magnitude": "5.5",
+      "magnitude-num-stations-used": "47",
+      "magnitude-type": "mb",
+      "minimum-distance": "0.01616968",
+      "num-phases-used": "47",
+      "num-stations-used": "47",
+      "pdl-client-version": "Version 3.5.1 2025-07-30",
+      "quakeml-magnitude-publicid": "quakeml:at.anss.org/magnitude/tpauwe/Mb",
+      "quakeml-origin-publicid": "quakeml:at.anss.org/origin/tpauwe",
+      "quakeml-publicid": "quakeml:ci.anss.org/event/tpauwe",
+      "review-status": "automatic",
+      "standard-error": "1.02",
+      "title": "274 km SSE of Attu Station, Alaska",
+      "version": "1"
+     },
+     "preferredWeight": 6,
+     "contents": {
+      "contents.xml": {
+       "contentType": "application/xml",
+       "lastModified": 1796016638000,
+       "length": 195,
+       "url": "https://earthquake.usgs.gov/product/origin/attpauwe/at/1796016110000/contents.xml",
+       "sha256": "ABhLiaqdYWmIak24eD/csBAWouBShhatD9bUzLNEZFk="
+      },
+      "quakeml.xml": {
+       "contentType": "application/xml",
+       "lastModified": 1796016110000,
+       "length": 2148,
+       "url": "https://earthquake.usgs.gov/product/origin/attpauwe/at/1796016110000/quakeml.xml",
+       "sha256": "b3tkJ5V19lz25Y0JxCatPAkuA8MNr+rzZfhtJ+i9aj0="
+      }
+     }
+    }
+   ]
+  }
+ },
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   175.409,
+   50.798,
+   31
+  ]
+ },
+ "id": "attpauwe"
+}

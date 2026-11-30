@@ -1,0 +1,222 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "generated": 1796019130000,
+  "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson",
+  "title": "USGS Significant Earthquakes, Past Month",
+  "status": 200,
+  "api": "2.8.2",
+  "count": 17
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 7.4,
+    "place": "295 km ESE of Attu Station, Alaska",
+    "time": 1796008061480,
+    "updated": 1796017637040,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee5",
+    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us6000uee5.geojson",
+    "felt": 10,
+    "cdi": 3.8,
+    "mmi": 7.875,
+    "alert": "green",
+    "status": "reviewed",
+    "tsunami": 1,
+    "sig": 846,
+    "net": "us",
+    "code": "6000uee5",
+    "ids": ",attpaoox,us6000uee5,aka2026xrhoeg,",
+    "sources": ",at,us,ak,",
+    "types": ",dyfi,event-sequence,finite-fault,general-text,ground-failure,impact-link,losspager,moment-tensor,oaf,origin,phase-data,shakemap,",
+    "nst": 82,
+    "dmin": 0.901,
+    "rms": 1.42,
+    "gap": 37,
+    "magType": "mww",
+    "type": "earthquake",
+    "title": "M 7.4 - 295 km ESE of Attu Station, Alaska"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.1494,
+     51.7693,
+     10
+    ]
+   },
+   "id": "us6000uee5"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 3.95,
+    "place": "5 km WSW of Hermosa Beach, CA",
+    "time": 1795925339870,
+    "updated": 1796013656281,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582168",
+    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41582168.geojson",
+    "felt": 2399,
+    "cdi": 4.1,
+    "mmi": 4.552,
+    "alert": "green",
+    "status": "reviewed",
+    "tsunami": 1,
+    "sig": 650,
+    "net": "ci",
+    "code": "41582168",
+    "ids": ",ci41582168,attp8wuz,us6000ue94,ew1795925340,",
+    "sources": ",ci,at,us,ew,",
+    "types": ",dyfi,focal-mechanism,impact-link,losspager,moment-tensor,nearby-cities,origin,phase-data,scitech-link,shake-alert,shakemap,",
+    "nst": 111,
+    "dmin": 0.09453,
+    "rms": 0.310000002,
+    "gap": 122,
+    "magType": "mw",
+    "type": "earthquake",
+    "title": "M 4.0 - 5 km WSW of Hermosa Beach, CA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.45517,
+     33.85017,
+     12.35
+    ]
+   },
+   "id": "ci41582168"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 4.5,
+    "place": "7 km WSW of Manhattan Beach, CA",
+    "time": 1795894881010,
+    "updated": 1796018403176,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581512",
+    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41581512.geojson",
+    "felt": 5524,
+    "cdi": 5.6,
+    "mmi": 5.145,
+    "alert": "green",
+    "status": "reviewed",
+    "tsunami": 1,
+    "sig": 872,
+    "net": "ci",
+    "code": "41581512",
+    "ids": ",ci41581512,us6000ue6a,attp89cx,ew1795894880,",
+    "sources": ",ci,us,at,ew,",
+    "types": ",dyfi,focal-mechanism,general-text,ground-failure,impact-link,losspager,moment-tensor,nearby-cities,origin,phase-data,scitech-link,shake-alert,shakemap,",
+    "nst": 198,
+    "dmin": 0.09743,
+    "rms": 0.25,
+    "gap": 61,
+    "magType": "mw",
+    "type": "earthquake",
+    "title": "M 4.5 - 7 km WSW of Manhattan Beach, CA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.47033,
+     33.852,
+     12.75
+    ]
+   },
+   "id": "ci41581512"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 5.01,
+    "place": "5 km SW of Manhattan Beach, CA",
+    "time": 1795887029730,
+    "updated": 1796018721425,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136",
+    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41581136.geojson",
+    "felt": 28932,
+    "cdi": 5.6,
+    "mmi": 5.277,
+    "alert": "green",
+    "status": "reviewed",
+    "tsunami": 1,
+    "sig": 946,
+    "net": "ci",
+    "code": "41581136",
+    "ids": ",ew1795887030,ci41581136,us6000ue4x,attp83au,",
+    "sources": ",ew,ci,us,at,",
+    "types": ",dyfi,event-sequence,focal-mechanism,general-text,ground-failure,impact-link,losspager,moment-tensor,nearby-cities,oaf,origin,phase-data,scitech-link,shake-alert,shakemap,",
+    "nst": 155,
+    "dmin": 0.08924,
+    "rms": 0.22,
+    "gap": 111,
+    "magType": "mw",
+    "type": "earthquake",
+    "title": "M 5.0 - 5 km SW of Manhattan Beach, CA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.45983,
+     33.85717,
+     12.82
+    ]
+   },
+   "id": "ci41581136"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 6.7,
+    "place": "62 km NNW of Yelizovo, Russia",
+    "time": 1795871707475,
+    "updated": 1795958514425,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue3p",
+    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us6000ue3p.geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": 4.462,
+    "alert": "green",
+    "status": "reviewed",
+    "tsunami": 1,
+    "sig": 691,
+    "net": "us",
+    "code": "6000ue3p",
+    "ids": ",us6000ue3p,attp7rh7,aka2026xojvzn,",
+    "sources": ",us,at,ak,",
+    "types": ",ground-failure,impact-link,losspager,moment-tensor,origin,phase-data,shakemap,",
+    "nst": 317,
+    "dmin": 0.623,
+    "rms": 0.53,
+    "gap": 10,
+    "magType": "mww",
+    "type": "earthquake",
+    "title": "M 6.7 - 62 km NNW of Yelizovo, Russia"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     157.9928,
+     53.7048,
+     191
+    ]
+   },
+   "id": "us6000ue3p"
+  }
+ ],
+ "bbox": [
+  -150.163,
+  -17.7049,
+  6.44,
+  177.1494,
+  61.333,
+  598
+ ],
+ "_audit_note": "trimmed from 17 to 5 features"
+}
