@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Sum Claude Code token usage for this project's agent sessions.
 // Usage: node scripts/token-usage.mjs [--since <ISO|last-commit>] [--session <id>] [--all-sessions] [--trailer]
+// With --since, all sessions of this project are read unless --session is given.
 // Reads ~/.claude/projects/<cwd-slug>/<session>.jsonl and <session>/subagents/*.jsonl.
 // No dependencies. Reads local files only.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
@@ -28,7 +29,9 @@ if (Number.isNaN(sinceMs)) fail(`invalid --since value: ${since}`);
 
 const sessions = readdirSync(projDir).filter((f) => f.endsWith(".jsonl")).map((f) => f.slice(0, -6))
   .sort((a, b) => statSync(join(projDir, `${b}.jsonl`)).mtimeMs - statSync(join(projDir, `${a}.jsonl`)).mtimeMs);
-const chosen = flag("--all-sessions") ? sessions : [opt("--session") ?? sessions[0]];
+// A time window can span several sessions, so it reads all of them. --session still selects one.
+const chosen = opt("--session") ? [opt("--session")]
+  : flag("--all-sessions") || since ? sessions : [sessions[0]];
 
 const zero = () => ({ requests: 0, input: 0, cacheWrite: 0, cacheRead: 0, output: 0 });
 const add = (t, u) => {
