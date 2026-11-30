@@ -8,9 +8,19 @@ Live app: <https://terrapulse-navy.vercel.app>
 
 ![TerraPulse showing one year of earthquakes on a world map](docs/screenshots/desktop-global-1y.jpg)
 
-| Mobile, 1 year | Japan, 10 years |
-|---|---|
-| ![TerraPulse on a phone](docs/screenshots/mobile-1y.jpg) | ![Ten years of earthquakes near Japan](docs/screenshots/desktop-japan-10y.jpg) |
+<table>
+  <tr>
+    <td rowspan="2" valign="top" width="300"><img src="docs/screenshots/mobile-1y.jpg" alt="TerraPulse on a phone, one year of M5+ earthquakes" width="300"></td>
+    <td valign="top"><img src="docs/screenshots/desktop-tohoku-2011.jpg" alt="March 2011: the Tohoku M9.1 earthquake with its detail panel and a single tall spike on the energy trace" width="520"></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/desktop-japan-10y.jpg" alt="Ten years of M6+ earthquakes around Japan" width="520"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Phone, last year</sub></td>
+    <td align="center"><sub>Top: March 2011, Tōhoku M9.1 and its energy spike. Bottom: Japan, last 10 years.</sub></td>
+  </tr>
+</table>
 
 ## What it does
 
@@ -105,3 +115,7 @@ TerraPulse is an educational visualization of catalog data. It is not an earthqu
 ## How this was built
 
 Claude Code built TerraPulse. Every commit and pull request records measured token usage. The [skills](skills/README.md) define the rules. The [`scripts/token-usage.mjs`](scripts/token-usage.mjs) script takes the measurements.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE). Earthquake data and map tiles keep their own terms. See "Data, attribution and disclaimer".
