@@ -1,0 +1,35 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "status": 200
+ },
+ "_audit_note": "DERIVED from the real latest us origin product (updateTime 2025-10-11T20:57:35.040Z) of us6000qw60, with the real current ids list.",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "us6000qw60",
+   "properties": {
+    "mag": 8.8,
+    "place": "2025 Kamchatka Peninsula, Russia Earthquake",
+    "time": 1753831492483,
+    "updated": 1760216255040,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000qw60",
+    "status": "reviewed",
+    "net": "us",
+    "code": "6000qw60",
+    "ids": ",at00t06p1k,us6000qw60,pt25210002,usauto6000qw60,",
+    "sources": ",us,",
+    "magType": "mww",
+    "type": "earthquake"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     160.2395,
+     52.4948,
+     35
+    ]
+   }
+  }
+ ]
+}

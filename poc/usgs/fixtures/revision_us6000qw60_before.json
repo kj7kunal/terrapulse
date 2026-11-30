@@ -1,0 +1,35 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "status": 200
+ },
+ "_audit_note": "DERIVED from the real first us origin product (updateTime 2025-07-29T23:43:56.040Z) of us6000qw60. Summary-feature shape rebuilt by TerraPulse audit; values are USGS values.",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "us6000qw60",
+   "properties": {
+    "mag": 8,
+    "place": "2025 Kamchatka Peninsula, Russia Earthquake",
+    "time": 1753831490851,
+    "updated": 1753832636040,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000qw60",
+    "status": "reviewed",
+    "net": "us",
+    "code": "6000qw60",
+    "ids": ",us6000qw60,",
+    "sources": ",us,",
+    "magType": "mww",
+    "type": "earthquake"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     160.396,
+     52.4732,
+     19.263
+    ]
+   }
+  }
+ ]
+}
