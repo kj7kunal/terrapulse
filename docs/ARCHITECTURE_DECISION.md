@@ -1,8 +1,8 @@
 # Architecture decision
 
-- **Status:** proposed. The owner accepts it when the owner merges this document.
+- **Status:** accepted. The owner merged this document in PR #4 on 2026-11-30. Section 0 records the later v0 simplification.
 - **Date:** 2026-11-30.
-- **Inputs:** [`TerraPulse_PRD.md`](../TerraPulse_PRD.md), [`DATA_SOURCE_AUDIT.md`](DATA_SOURCE_AUDIT.md) (signed off in PR #3), [`audit/vercel-platform.md`](audit/vercel-platform.md).
+- **Inputs:** [`PRD.md`](PRD.md), [`DATA_SOURCE_AUDIT.md`](DATA_SOURCE_AUDIT.md) (signed off in PR #3), [`audit/vercel-platform.md`](audit/vercel-platform.md).
 - **Evidence:** [`architecture/evidence-frontend.md`](architecture/evidence-frontend.md), [`architecture/evidence-backend.md`](architecture/evidence-backend.md).
 - **Versions:** the coordinator checked each package version in section 2 with `npm view` on 2026-11-30. The `@vercel/schedules` data comes from that check only. It is not in an evidence file.
 
