@@ -1,0 +1,4 @@
+#EventID | Time | Latitude | Longitude | Depth/km | Author | Catalog | Contributor | ContributorID | MagType | Magnitude | MagAuthor | EventLocationName | EventType
+2020p418020|2020-06-03T15:54:04|-7.016|116.899|639.0|GNS|GNS|GNS|2020p418020|mB|6.1|GNS|6445 km north-west of Milford Sound|outside of network interest
+2023p814031|2023-10-29T04:32:08|-19.329|168.480|73.3|GNS|GNS|GNS|2023p814031|mB|6.5|GNS|1720 km north of Cape Reinga|outside of network interest
+2022p977548|2022-12-28T16:34:21|-21.203|171.242|12.0|GNS|GNS|GNS|2022p977548|mB|6.4|GNS|1470 km north of Cape Reinga|outside of network interest

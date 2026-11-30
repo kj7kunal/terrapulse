@@ -1,0 +1,40 @@
+{
+ "type": "Feature",
+ "properties": {
+  "mag": 5.3,
+  "place": "281 km ESE of Attu Station, Alaska",
+  "time": 1796016119417,
+  "updated": 1796019869040,
+  "tz": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uefc",
+  "felt": null,
+  "cdi": null,
+  "mmi": 4.205,
+  "alert": null,
+  "status": "reviewed",
+  "tsunami": 1,
+  "sig": 432,
+  "net": "us",
+  "code": "6000uefc",
+  "ids": ",attpauwe,aka2026xrmanq,us6000uefc,",
+  "sources": ",at,ak,us,",
+  "types": ",event-sequence,impact-link,oaf,origin,phase-data,shakemap,",
+  "nst": 101,
+  "dmin": 1.108,
+  "rms": 0.86,
+  "gap": 83,
+  "magType": "mb",
+  "type": "earthquake",
+  "title": "M 5.3 - 281 km ESE of Attu Station, Alaska"
+ },
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   176.7996,
+   51.6339,
+   10
+  ]
+ },
+ "id": "us6000uefc",
+ "_audit_note": "Real eventid=attpauwe detail fetched 2026-11-30T06:25:05Z; products removed for size"
+}

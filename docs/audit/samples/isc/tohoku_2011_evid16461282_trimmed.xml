@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<q:quakeml xmlns:q="http://quakeml.org/xmlns/quakeml/1.2" xmlns="http://quakeml.org/xmlns/bed/1.2">
+  <eventParameters publicID="smi:ISC/bulletin">
+    <creationInfo>
+      <agencyID>ISC</agencyID>
+      <creationTime>2026-11-30T06:17:39</creationTime>
+    </creationInfo>
+    <description>ISC Bulletin</description>
+    <comment>
+      <text>Data on or after 2024/12/01 have not been reviewed by the ISC.ISS station arrival data for years 1960 to 1963 have been provided by Antonio VillaseÃ±or. (Antonio VillaseÃ±or and E. Robert Engdahl, Systematic Relocation of Early Instrumental Seismicity: Earthquakes in the International Seismological Summary for 1960â1963, Bull. Seism. Soc Am., 97, 1820â1832, 2007). </text>
+    </comment>
+    <event publicID="smi:ISC/evid=16461282">
+      <preferredOriginID>smi:ISC/origid=602227159</preferredOriginID>
+      <description>
+        <text>Near east coast of eastern Honshu</text>
+        <type>Flinn-Engdahl region</type>
+      </description>
+      <type>earthquake</type>
+      <typeCertainty>known</typeCertainty>
+      <comment>
+        <text>Event reviewed by the ISC</text>
+      </comment>
+      <creationInfo>
+        <agencyID>ISC</agencyID>
+        <author>ISC</author>
+      </creationInfo>
+      <origin publicID="smi:ISC/origid=602227159">
+        <time>
+          <value>2011-03-11T05:46:23.20Z</value>
+          <uncertainty>0.31</uncertainty>
+        </time>
+        <latitude>
+          <value>38.2963</value>
+        </latitude>
+        <longitude>
+          <value>142.4980</value>
+        </longitude>
+        <depth>
+          <value>19715.2</value>
+        </depth>
+        <quality>
+          <usedPhaseCount>2497</usedPhaseCount>
+          <associatedStationCount>2643</associatedStationCount>
+          <standardError>2.1567</standardError>
+          <azimuthalGap>6.314</azimuthalGap>
+          <minimumDistance>0.917</minimumDistance>
+          <maximumDistance>163.253</maximumDistance>
+        </quality>
+        <creationInfo>
+          <author>ISC</author>
+          <agencyID>ISC</agencyID>
+        </creationInfo>
+        <evaluationMode>manual</evaluationMode>
+        <evaluationStatus>reviewed</evaluationStatus>
+        <originUncertainty>
+          <preferredDescription>uncertainty ellipse</preferredDescription>
+          <minHorizontalUncertainty>3204.15997505188</minHorizontalUncertainty>
+          <maxHorizontalUncertainty>3662.8201007843</maxHorizontalUncertainty>
+          <azimuthMaxHorizontalUncertainty>103.9</azimuthMaxHorizontalUncertainty>
+        </originUncertainty>
+      </origin>
+      
+<!-- trimmed: 10 further origins, magnitudes, arrivals removed -->

@@ -1,0 +1,54 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "generated": 1796019587000,
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2025-11-30&minmagnitude=4.5&includedeleted=only",
+  "title": "USGS Earthquakes",
+  "status": 200,
+  "api": "2.8.4",
+  "count": 20
+ },
+ "_audit_note": "Real feature from includedeleted=only M4.5+ query fetched 2026-11-30T06:19:45Z, trimmed to 1 feature",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 7,
+    "place": null,
+    "time": 1792807740000,
+    "updated": 1793027071252,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pt26297050",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=pt26297050&format=geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "deleted",
+    "tsunami": 0,
+    "sig": 0,
+    "net": "pt",
+    "code": "26297050",
+    "ids": ",pt26297050,",
+    "sources": ",pt,",
+    "types": null,
+    "nst": null,
+    "dmin": null,
+    "rms": null,
+    "gap": null,
+    "magType": null,
+    "type": "earthquake",
+    "title": "M 7.0 - "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.9,
+     28,
+     473
+    ]
+   },
+   "id": "pt26297050"
+  }
+ ]
+}

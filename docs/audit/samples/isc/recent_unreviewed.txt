@@ -1,0 +1,5 @@
+#EventID|Time|Latitude|Longitude|Depth/km|Author|Catalog|Contributor|ContributorID|MagType|Magnitude|MagAuthor|EventLocationName|EventType
+647041662|2026-11-28T02:25:06.232|-24.2481|-67.1698|165.5|AUST|AUST|AUST|640372010|mb|5.23|AUST|Chile-Argentina border region|earthquake
+647052220|2026-11-28T13:15:09.700|53.7230|158.1160||CSEM|CSEM|CSEM|640372899|Mw|6.60|ROM|Near east coast of Kamchatka Peninsula|earthquake
+647052224|2026-11-28T17:10:05.200|-35.8210|178.4800|10.0|GFZ|GFZ|GFZ|640373066|mb|5.52|GFZ|Off east coast of North Island|earthquake
+647052115|2026-11-28T20:13:32.525|59.6457|-129.0656|10.0|OTT|OTT|OTT|640372995|Mw|4.91|OTT|British Columbia|earthquake

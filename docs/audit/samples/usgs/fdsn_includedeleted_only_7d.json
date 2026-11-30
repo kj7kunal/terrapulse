@@ -1,0 +1,222 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "generated": 1796019578000,
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-23&includedeleted=only",
+  "title": "USGS Earthquakes",
+  "status": 200,
+  "api": "2.8.4",
+  "count": 38
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 1.16,
+    "place": null,
+    "time": 1795963947310,
+    "updated": 1795967684360,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582736",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=ci41582736&format=geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "deleted",
+    "tsunami": 0,
+    "sig": 0,
+    "net": "ci",
+    "code": "41582736",
+    "ids": ",ci41582736,",
+    "sources": ",ci,",
+    "types": ",nearby-cities,",
+    "nst": null,
+    "dmin": null,
+    "rms": null,
+    "gap": null,
+    "magType": null,
+    "type": "earthquake",
+    "title": "M 1.2 - "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.086,
+     36.30117,
+     8.45
+    ]
+   },
+   "id": "ci41582736"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 0.94,
+    "place": null,
+    "time": 1795963315870,
+    "updated": 1795967682660,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582728",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=ci41582728&format=geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "deleted",
+    "tsunami": 0,
+    "sig": 0,
+    "net": "ci",
+    "code": "41582728",
+    "ids": ",ci41582728,",
+    "sources": ",ci,",
+    "types": ",nearby-cities,",
+    "nst": null,
+    "dmin": null,
+    "rms": null,
+    "gap": null,
+    "magType": null,
+    "type": "earthquake",
+    "title": "M 0.9 - "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -116.72133,
+     33.9235,
+     29.22
+    ]
+   },
+   "id": "ci41582728"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 1.93,
+    "place": null,
+    "time": 1795938089780,
+    "updated": 1795970293400,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582384",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=ci41582384&format=geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "deleted",
+    "tsunami": 0,
+    "sig": 0,
+    "net": "ci",
+    "code": "41582384",
+    "ids": ",ci41582384,",
+    "sources": ",ci,",
+    "types": ",nearby-cities,scitech-link,",
+    "nst": null,
+    "dmin": null,
+    "rms": null,
+    "gap": null,
+    "magType": null,
+    "type": "earthquake",
+    "title": "M 1.9 - "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -114.5265,
+     33.114,
+     8.49
+    ]
+   },
+   "id": "ci41582384"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 1.65,
+    "place": null,
+    "time": 1795936853370,
+    "updated": 1795970385490,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582360",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=ci41582360&format=geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "deleted",
+    "tsunami": 0,
+    "sig": 0,
+    "net": "ci",
+    "code": "41582360",
+    "ids": ",ci41582360,",
+    "sources": ",ci,",
+    "types": ",nearby-cities,scitech-link,",
+    "nst": null,
+    "dmin": null,
+    "rms": null,
+    "gap": null,
+    "magType": null,
+    "type": "earthquake",
+    "title": "M 1.7 - "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.47867,
+     33.906,
+     13.59
+    ]
+   },
+   "id": "ci41582360"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 1.98,
+    "place": null,
+    "time": 1795936610400,
+    "updated": 1795991770022,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582344",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=ci41582344&format=geojson",
+    "felt": 1,
+    "cdi": 1,
+    "mmi": null,
+    "alert": null,
+    "status": "deleted",
+    "tsunami": 0,
+    "sig": 0,
+    "net": "ci",
+    "code": "41582344",
+    "ids": ",ci41582344,",
+    "sources": ",ci,",
+    "types": ",dyfi,nearby-cities,scitech-link,",
+    "nst": null,
+    "dmin": null,
+    "rms": null,
+    "gap": null,
+    "magType": null,
+    "type": "earthquake",
+    "title": "M 2.0 - "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.91667,
+     33.816,
+     0.33
+    ]
+   },
+   "id": "ci41582344"
+  }
+ ],
+ "bbox": [
+  -165.15,
+  20.369667053223,
+  0.33,
+  -114.5265,
+  61.329333333333,
+  199.5
+ ],
+ "_audit_note": "trimmed from 38 to 5 features"
+}

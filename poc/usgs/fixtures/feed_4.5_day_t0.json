@@ -1,0 +1,222 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "generated": 1796019123000,
+  "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson",
+  "title": "USGS Magnitude 4.5+ Earthquakes, Past Day",
+  "status": 200,
+  "api": "2.8.2",
+  "count": 21
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 4.8,
+    "place": "Rat Islands, Aleutian Islands, Alaska",
+    "time": 1796016124123,
+    "updated": 1796019049794,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrmanq",
+    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/aka2026xrmanq.geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": 4.205,
+    "alert": null,
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 354,
+    "net": "ak",
+    "code": "a2026xrmanq",
+    "ids": ",aka2026xrmanq,",
+    "sources": ",ak,",
+    "types": ",origin,phase-data,shakemap,",
+    "nst": 26,
+    "dmin": 0.7,
+    "rms": 1.1,
+    "gap": 324,
+    "magType": "ml",
+    "type": "earthquake",
+    "title": "M 4.8 - Rat Islands, Aleutian Islands, Alaska"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.467,
+     51.752,
+     5.9
+    ]
+   },
+   "id": "aka2026xrmanq"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 5.5,
+    "place": "274 km SSE of Attu Station, Alaska",
+    "time": 1796016110000,
+    "updated": 1796018516260,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/attpauwe",
+    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/attpauwe.geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "automatic",
+    "tsunami": 1,
+    "sig": 465,
+    "net": "at",
+    "code": "tpauwe",
+    "ids": ",attpauwe,",
+    "sources": ",at,",
+    "types": ",event-sequence,impact-link,oaf,origin,",
+    "nst": 47,
+    "dmin": 0.01616968,
+    "rms": 1.02,
+    "gap": 87,
+    "magType": "mb",
+    "type": "earthquake",
+    "title": "M 5.5 - 274 km SSE of Attu Station, Alaska"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.409,
+     50.798,
+     31
+    ]
+   },
+   "id": "attpauwe"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 5,
+    "place": "Rat Islands, Aleutian Islands, Alaska",
+    "time": 1796015905936,
+    "updated": 1796018920725,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uef8",
+    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us6000uef8.geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": 4.327,
+    "alert": "green",
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 385,
+    "net": "us",
+    "code": "6000uef8",
+    "ids": ",us6000uef8,aka2026xrlxje,",
+    "sources": ",us,ak,",
+    "types": ",losspager,origin,phase-data,shakemap,",
+    "nst": 74,
+    "dmin": 0.808,
+    "rms": 0.85,
+    "gap": 115,
+    "magType": "mb",
+    "type": "earthquake",
+    "title": "M 5.0 - Rat Islands, Aleutian Islands, Alaska"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.2714,
+     51.7009,
+     10
+    ]
+   },
+   "id": "us6000uef8"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 4.8,
+    "place": "272 km ESE of Attu Station, Alaska",
+    "time": 1796014515285,
+    "updated": 1796017465964,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uef2",
+    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us6000uef2.geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": 3.316,
+    "alert": null,
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 354,
+    "net": "us",
+    "code": "6000uef2",
+    "ids": ",aka2026xrldfk,us6000uef2,",
+    "sources": ",ak,us,",
+    "types": ",origin,phase-data,shakemap,",
+    "nst": 57,
+    "dmin": 1.263,
+    "rms": 1.04,
+    "gap": 122,
+    "magType": "mb",
+    "type": "earthquake",
+    "title": "M 4.8 - 272 km ESE of Attu Station, Alaska"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     176.6219,
+     51.5943,
+     10
+    ]
+   },
+   "id": "us6000uef2"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 4.7,
+    "place": "292 km ESE of Attu Station, Alaska",
+    "time": 1796013362768,
+    "updated": 1796016567677,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueey",
+    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us6000ueey.geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": 4.106,
+    "alert": null,
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 340,
+    "net": "us",
+    "code": "6000ueey",
+    "ids": ",aka2026xrkmry,us6000ueey,",
+    "sources": ",ak,us,",
+    "types": ",origin,phase-data,shakemap,",
+    "nst": 61,
+    "dmin": 0.837,
+    "rms": 1.01,
+    "gap": 106,
+    "magType": "mb",
+    "type": "earthquake",
+    "title": "M 4.7 - 292 km ESE of Attu Station, Alaska"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.2183,
+     51.9398,
+     15.145
+    ]
+   },
+   "id": "us6000ueey"
+  }
+ ],
+ "bbox": [
+  -154.488,
+  -12.8423,
+  5.9,
+  177.467,
+  57.427,
+  188.452
+ ],
+ "_audit_note": "Real 4.5_day feed fetched 2026-11-30T06:12:42Z, trimmed to 5 features"
+}

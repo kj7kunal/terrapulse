@@ -1,0 +1,14 @@
+Error 409: Conflict
+
+The requested event has been deleted. To see information for deleted events, perform a search and use the "includedeleted" option.
+
+Usage details are available from https://earthquake.usgs.gov/fdsnws/event/1
+
+Request:
+/fdsnws/event/1/query?eventid=pt26297050&amp;format=geojson
+
+Request Submitted:
+2026-11-30T06:20:04+00:00
+
+Service version:
+2.8.4

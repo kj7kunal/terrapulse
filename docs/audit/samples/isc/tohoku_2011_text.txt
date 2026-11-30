@@ -1,0 +1,2 @@
+#EventID|Time|Latitude|Longitude|Depth/km|Author|Catalog|Contributor|ContributorID|MagType|Magnitude|MagAuthor|EventLocationName|EventType
+16461282|2011-03-11T05:46:23.209|38.2963|142.4980|19.7|ISC|ISC|ISC|602227159|MW|9.09|GCMT|Near east coast of eastern Honshu|earthquake

@@ -1,0 +1,532 @@
+{
+ "type": "Feature",
+ "properties": {
+  "mag": 5,
+  "place": "Rat Islands, Aleutian Islands, Alaska",
+  "time": 1796015905936,
+  "updated": 1796018920725,
+  "tz": null,
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uef8",
+  "felt": null,
+  "cdi": null,
+  "mmi": 4.327,
+  "alert": "green",
+  "status": "reviewed",
+  "tsunami": 0,
+  "sig": 385,
+  "net": "us",
+  "code": "6000uef8",
+  "ids": ",us6000uef8,aka2026xrlxje,",
+  "sources": ",us,ak,",
+  "types": ",losspager,origin,phase-data,shakemap,",
+  "nst": 74,
+  "dmin": 0.808,
+  "rms": 0.85,
+  "gap": 115,
+  "magType": "mb",
+  "type": "earthquake",
+  "title": "M 5.0 - Rat Islands, Aleutian Islands, Alaska",
+  "products": {
+   "losspager": [
+    {
+     "indexid": 28838867,
+     "indexTime": 1796017497525,
+     "id": "urn:usgs-product:us:losspager:us6000uef8:1796017483094",
+     "type": "losspager",
+     "code": "us6000uef8",
+     "source": "us",
+     "updateTime": 1796017483094,
+     "status": "UPDATE",
+     "properties": {
+      "alertlevel": "green",
+      "depth": "10.0",
+      "eventsource": "us",
+      "eventsourcecode": "6000uef8",
+      "eventtime": "2026-11-30T12:18:25.000Z",
+      "latitude": "51.7009",
+      "longitude": "177.2714",
+      "magnitude": "5.0",
+      "maxmmi": "0",
+      "pdl-client-version": "Version 3.5.4 2026-01-22",
+      "release": "false",
+      "review-status": "automatic"
+     },
+     "preferredWeight": 158,
+     "contents": {
+      "comments.json": {
+       "contentType": "application/json",
+       "lastModified": 1796017482000,
+       "length": 390,
+       "url": "https://earthquake.usgs.gov/product/losspager/us6000uef8/us/1796017483094/comments.json",
+       "sha256": "JGDNBnut2nhDmVXCZdwnMgY6/2RsQCJAjkK68n/iEOs="
+      },
+      "json/cities.json": {
+       "contentType": "application/json",
+       "lastModified": 1796017478000,
+       "length": 74,
+       "url": "https://earthquake.usgs.gov/product/losspager/us6000uef8/us/1796017483094/json/cities.json",
+       "sha256": "UVaOHf+Y9YTWjLINLpEVwt9vqbwtpaL5cEj21OrbSpI="
+      },
+      "onepager.pdf": {
+       "contentType": "application/pdf",
+       "lastModified": 1796017482000,
+       "length": 3276382,
+       "url": "https://earthquake.usgs.gov/product/losspager/us6000uef8/us/1796017483094/onepager.pdf",
+       "sha256": "dZNHr2syJBWzNpxg6htDQwUCgc2GexTF/TtyAXKNRpY="
+      },
+      "json/alerts.json": {
+       "contentType": "application/json",
+       "lastModified": 1796017478000,
+       "length": 1326,
+       "url": "https://earthquake.usgs.gov/product/losspager/us6000uef8/us/1796017483094/json/alerts.json",
+       "sha256": "PuOZRyjrvVhf5dAzdPkaP5mxOCdsj1/VA04YL0GJ998="
+      },
+      "json/exposures.json": {
+       "contentType": "application/json",
+       "lastModified": 1796017478000,
+       "length": 349,
+       "url": "https://earthquake.usgs.gov/product/losspager/us6000uef8/us/1796017483094/json/exposures.json",
+       "sha256": "xRazcfJBxPJWFhaOGj39S0cEvGf/IIuj/sAedaDLtpU="
+      },
+      "_trimmed": "23 more content entries removed by TerraPulse audit"
+     }
+    }
+   ],
+   "origin": [
+    {
+     "indexid": 28838828,
+     "indexTime": 1796016908100,
+     "id": "urn:usgs-product:us:origin:us6000uef8:1796016895040",
+     "type": "origin",
+     "code": "us6000uef8",
+     "source": "us",
+     "updateTime": 1796016895040,
+     "status": "UPDATE",
+     "properties": {
+      "azimuthal-gap": "115",
+      "depth": "10",
+      "depth-type": "operator assigned",
+      "error-ellipse-azimuth": "170",
+      "error-ellipse-intermediate": "7083",
+      "error-ellipse-major": "15347",
+      "error-ellipse-minor": "2809",
+      "error-ellipse-plunge": "0",
+      "error-ellipse-rotation": "268",
+      "evaluation-status": "preliminary",
+      "event-type": "earthquake",
+      "eventParametersPublicID": "quakeml:us.anss.org/eventparameters/6000uef8/1796016897",
+      "eventsource": "us",
+      "eventsourcecode": "6000uef8",
+      "eventtime": "2026-11-30T05:18:25.936Z",
+      "eventtime-error": "1.72",
+      "horizontal-error": "6.86",
+      "latitude": "51.7009",
+      "latitude-error": "0.0897",
+      "longitude": "177.2714",
+      "longitude-error": "0.0712",
+      "magnitude": "5.0",
+      "magnitude-error": "0.045",
+      "magnitude-num-stations-used": "157",
+      "magnitude-source": "us",
+      "magnitude-type": "mb",
+      "minimum-distance": "0.808",
+      "num-phases-used": "76",
+      "num-stations-used": "74",
+      "origin-source": "us",
+      "pdl-client-version": "Version 3.6.0 2026-08-20",
+      "quakeml-magnitude-publicid": "quakeml:us.anss.org/magnitude/6000uef8/mb",
+      "quakeml-origin-publicid": "quakeml:us.anss.org/origin/6000uef8",
+      "quakeml-publicid": "quakeml:us.anss.org/event/6000uef8",
+      "review-status": "reviewed",
+      "standard-error": "0.85",
+      "title": "Rat Islands, Aleutian Islands, Alaska",
+      "vertical-error": "1.856"
+     },
+     "preferredWeight": 158,
+     "contents": {
+      "contents.xml": {
+       "contentType": "application/xml",
+       "lastModified": 1796016900000,
+       "length": 195,
+       "url": "https://earthquake.usgs.gov/product/origin/us6000uef8/us/1796016895040/contents.xml",
+       "sha256": "ABhLiaqdYWmIak24eD/csBAWouBShhatD9bUzLNEZFk="
+      },
+      "quakeml.xml": {
+       "contentType": "application/xml",
+       "lastModified": 1796016895000,
+       "length": 3814,
+       "url": "https://earthquake.usgs.gov/product/origin/us6000uef8/us/1796016895040/quakeml.xml",
+       "sha256": "n8uJM4NyimU0zc6E8hTll0AWCZcx2w+rjyJ1TfoYtvw="
+      }
+     }
+    },
+    {
+     "indexid": 28838883,
+     "indexTime": 1796017720614,
+     "id": "urn:usgs-product:ak:origin:AKa2026xrlxje:1796017716596",
+     "type": "origin",
+     "code": "AKa2026xrlxje",
+     "source": "ak",
+     "updateTime": 1796017716596,
+     "status": "UPDATE",
+     "properties": {
+      "azimuthal-gap": "326.0",
+      "depth": "7.4",
+      "evaluation-status": "reviewed",
+      "event-type": "earthquake",
+      "eventParametersPublicID": "smi:earthquake.alaska.edu/EventParameters",
+      "eventsource": "ak",
+      "eventsourcecode": "a2026xrlxje",
+      "eventtime": "2026-11-30T05:18:27.321Z",
+      "eventtime-error": "0.5152658820152283",
+      "horizontal-error": "15.1",
+      "latitude": "51.712",
+      "latitude-error": "6.9",
+      "longitude": "177.33",
+      "longitude-error": "2.7",
+      "magnitude": "5.5",
+      "magnitude-error": "0.1",
+      "magnitude-num-stations-used": "30",
+      "magnitude-source": "AK",
+      "magnitude-type": "ml",
+      "minimum-distance": "0.8",
+      "num-phases-used": "61",
+      "num-stations-used": "41",
+      "origin-source": "AK",
+      "pdl-client-version": "Version 3.6.0 2026-08-20",
+      "quakeml-magnitude-publicid": "smi:earthquake.alaska.edu/Magnitude/20261130052901.089356.114145",
+      "quakeml-origin-publicid": "smi:earthquake.alaska.edu/Origin/20261130052850.703494.113679",
+      "quakeml-publicid": "smi:earthquake.alaska.edu/aka2026xrlxje",
+      "review-status": "reviewed",
+      "standard-error": "0.9",
+      "title": "Rat Islands, Aleutian Islands, Alaska",
+      "vertical-error": "2.7815"
+     },
+     "preferredWeight": 7,
+     "contents": {
+      "contents.xml": {
+       "contentType": "application/xml",
+       "lastModified": 1796017716000,
+       "length": 195,
+       "url": "https://earthquake.usgs.gov/product/origin/AKa2026xrlxje/ak/1796017716596/contents.xml",
+       "sha256": "ABhLiaqdYWmIak24eD/csBAWouBShhatD9bUzLNEZFk="
+      },
+      "quakeml.xml": {
+       "contentType": "application/xml",
+       "lastModified": 1796017716000,
+       "length": 2707,
+       "url": "https://earthquake.usgs.gov/product/origin/AKa2026xrlxje/ak/1796017716596/quakeml.xml",
+       "sha256": "7CF6VtBlXKmujbOOUsyKsBjrnKaIFrQn7MYLy+qjQIQ="
+      }
+     }
+    }
+   ],
+   "phase-data": [
+    {
+     "indexid": 28838829,
+     "indexTime": 1796016909480,
+     "id": "urn:usgs-product:us:phase-data:us6000uef8:1796016895040",
+     "type": "phase-data",
+     "code": "us6000uef8",
+     "source": "us",
+     "updateTime": 1796016895040,
+     "status": "UPDATE",
+     "properties": {
+      "azimuthal-gap": "115",
+      "depth": "10",
+      "depth-type": "operator assigned",
+      "error-ellipse-azimuth": "170",
+      "error-ellipse-intermediate": "7083",
+      "error-ellipse-major": "15347",
+      "error-ellipse-minor": "2809",
+      "error-ellipse-plunge": "0",
+      "error-ellipse-rotation": "268",
+      "evaluation-status": "preliminary",
+      "event-type": "earthquake",
+      "eventParametersPublicID": "quakeml:us.anss.org/eventparameters/6000uef8/1796016897",
+      "eventsource": "us",
+      "eventsourcecode": "6000uef8",
+      "eventtime": "2026-11-30T05:18:25.936Z",
+      "eventtime-error": "1.72",
+      "horizontal-error": "6.86",
+      "latitude": "51.7009",
+      "latitude-error": "0.0897",
+      "longitude": "177.2714",
+      "longitude-error": "0.0712",
+      "magnitude": "5.0",
+      "magnitude-error": "0.045",
+      "magnitude-num-stations-used": "157",
+      "magnitude-source": "us",
+      "magnitude-type": "mb",
+      "minimum-distance": "0.808",
+      "num-phases-used": "76",
+      "num-stations-used": "74",
+      "origin-source": "us",
+      "pdl-client-version": "Version 3.6.0 2026-08-20",
+      "quakeml-magnitude-publicid": "quakeml:us.anss.org/magnitude/6000uef8/mb",
+      "quakeml-origin-publicid": "quakeml:us.anss.org/origin/6000uef8",
+      "quakeml-publicid": "quakeml:us.anss.org/event/6000uef8",
+      "review-status": "reviewed",
+      "standard-error": "0.85",
+      "vertical-error": "1.856"
+     },
+     "preferredWeight": 158,
+     "contents": {
+      "contents.xml": {
+       "contentType": "application/xml",
+       "lastModified": 1796016900000,
+       "length": 195,
+       "url": "https://earthquake.usgs.gov/product/phase-data/us6000uef8/us/1796016895040/contents.xml",
+       "sha256": "ABhLiaqdYWmIak24eD/csBAWouBShhatD9bUzLNEZFk="
+      },
+      "quakeml.xml": {
+       "contentType": "application/xml",
+       "lastModified": 1796016895000,
+       "length": 349964,
+       "url": "https://earthquake.usgs.gov/product/phase-data/us6000uef8/us/1796016895040/quakeml.xml",
+       "sha256": "a4mu4T36yeOJsdXW7KJ2gHaZkAc4lmys4f370fqMVB8="
+      }
+     }
+    },
+    {
+     "indexid": 28838884,
+     "indexTime": 1796017722001,
+     "id": "urn:usgs-product:ak:phase-data:AKa2026xrlxje:1796017716596",
+     "type": "phase-data",
+     "code": "AKa2026xrlxje",
+     "source": "ak",
+     "updateTime": 1796017716596,
+     "status": "UPDATE",
+     "properties": {
+      "azimuthal-gap": "326.0",
+      "depth": "7.4",
+      "evaluation-status": "reviewed",
+      "event-type": "earthquake",
+      "eventParametersPublicID": "smi:earthquake.alaska.edu/EventParameters",
+      "eventsource": "ak",
+      "eventsourcecode": "a2026xrlxje",
+      "eventtime": "2026-11-30T05:18:27.321Z",
+      "eventtime-error": "0.5152658820152283",
+      "horizontal-error": "15.1",
+      "latitude": "51.712",
+      "latitude-error": "6.9",
+      "longitude": "177.33",
+      "longitude-error": "2.7",
+      "magnitude": "5.5",
+      "magnitude-error": "0.1",
+      "magnitude-num-stations-used": "30",
+      "magnitude-source": "AK",
+      "magnitude-type": "ml",
+      "minimum-distance": "0.8",
+      "num-phases-used": "61",
+      "num-stations-used": "41",
+      "origin-source": "AK",
+      "pdl-client-version": "Version 3.6.0 2026-08-20",
+      "quakeml-magnitude-publicid": "smi:earthquake.alaska.edu/Magnitude/20261130052901.089356.114145",
+      "quakeml-origin-publicid": "smi:earthquake.alaska.edu/Origin/20261130052850.703494.113679",
+      "quakeml-publicid": "smi:earthquake.alaska.edu/aka2026xrlxje",
+      "review-status": "reviewed",
+      "standard-error": "0.9",
+      "vertical-error": "2.7815"
+     },
+     "preferredWeight": 7,
+     "contents": {
+      "contents.xml": {
+       "contentType": "application/xml",
+       "lastModified": 1796017716000,
+       "length": 195,
+       "url": "https://earthquake.usgs.gov/product/phase-data/AKa2026xrlxje/ak/1796017716596/contents.xml",
+       "sha256": "ABhLiaqdYWmIak24eD/csBAWouBShhatD9bUzLNEZFk="
+      },
+      "quakeml.xml": {
+       "contentType": "application/xml",
+       "lastModified": 1796017716000,
+       "length": 261001,
+       "url": "https://earthquake.usgs.gov/product/phase-data/AKa2026xrlxje/ak/1796017716596/quakeml.xml",
+       "sha256": "ZEdkwdYOFWVQQC+NH5KuFCgfexzd/A2TJ+62T0BdEr0="
+      }
+     }
+    }
+   ],
+   "shakemap": [
+    {
+     "indexid": 28838839,
+     "indexTime": 1796017159830,
+     "id": "urn:usgs-product:us:shakemap:us6000uef8:1796017148784",
+     "type": "shakemap",
+     "code": "us6000uef8",
+     "source": "us",
+     "updateTime": 1796017148784,
+     "status": "UPDATE",
+     "properties": {
+      "depth": "10.0",
+      "event-description": "USGS NEIC ShakeMap",
+      "event-type": "ACTUAL",
+      "eventsource": "us",
+      "eventsourcecode": "6000uef8",
+      "eventtime": "2026-11-30T05:18:25.936Z",
+      "gmice": "WGRW12",
+      "latitude": "51.7009",
+      "longitude": "177.2714",
+      "magnitude": "5.0",
+      "map-status": "automatic",
+      "maximum-latitude": "52.6",
+      "maximum-longitude": "178.752",
+      "maxmmi": "4.327",
+      "maxmmi-grid": "5.161",
+      "maxpga": "0.058",
+      "maxpga-grid": "0.134",
+      "maxpgv": "2.361",
+      "maxpgv-grid": "5.246",
+      "maxpsa03": "0.103",
+      "maxpsa03-grid": "0.218",
+      "maxpsa10": "0.016",
+      "maxpsa10-grid": "0.031",
+      "maxpsa30": "0.001",
+      "maxpsa30-grid": "0.002",
+      "minimum-latitude": "50.774",
+      "minimum-longitude": "175.85",
+      "pdl-client-version": "Version 3.6.0 2026-08-20",
+      "process-timestamp": "2026-11-30T05:38:29Z",
+      "review-status": "automatic",
+      "reviewed-origin": "True",
+      "shakemap-code-version": "4.5.0",
+      "version": "1"
+     },
+     "preferredWeight": 233,
+     "contents": {
+      "download/coverage_psa3p0_high_res.covjson": {
+       "contentType": "application/octet-stream",
+       "lastModified": 1796017145000,
+       "length": 242654,
+       "url": "https://earthquake.usgs.gov/product/shakemap/us6000uef8/us/1796017148784/download/coverage_psa3p0_high_res.covjson",
+       "sha256": "1U2EAqFjf2oC2WLUocWqE6j086e7BUF7JWNCedGX7Cc="
+      },
+      "download/coverage_psa3p0_medium_res.covjson": {
+       "contentType": "application/octet-stream",
+       "lastModified": 1796017145000,
+       "length": 61479,
+       "url": "https://earthquake.usgs.gov/product/shakemap/us6000uef8/us/1796017148784/download/coverage_psa3p0_medium_res.covjson",
+       "sha256": "HYqFHHcGS4KG0+sROI8Lb2ty6BzLSG+VYjmuUuWDV+4="
+      },
+      "download/coverage_pgv_high_res.covjson": {
+       "contentType": "application/octet-stream",
+       "lastModified": 1796017145000,
+       "length": 239851,
+       "url": "https://earthquake.usgs.gov/product/shakemap/us6000uef8/us/1796017148784/download/coverage_pgv_high_res.covjson",
+       "sha256": "h/JHln2g0KnAcNMb9J4lJI5tebhyUCdcjowDZ3W0ob4="
+      },
+      "download/mmi_legend.png": {
+       "contentType": "image/png",
+       "lastModified": 1796017146000,
+       "length": 37996,
+       "url": "https://earthquake.usgs.gov/product/shakemap/us6000uef8/us/1796017148784/download/mmi_legend.png",
+       "sha256": "M8WTGfxit8AdIbR4X66Ee7wj1Pl7U8QodnEoAP+ECbc="
+      },
+      "download/rupture.json": {
+       "contentType": "application/json",
+       "lastModified": 1796017147000,
+       "length": 504,
+       "url": "https://earthquake.usgs.gov/product/shakemap/us6000uef8/us/1796017148784/download/rupture.json",
+       "sha256": "mPvLSZu6A1IaB0YGUuctbEHhcWrBsGtcIerhMZYT3HM="
+      },
+      "_trimmed": "60 more content entries removed by TerraPulse audit"
+     }
+    },
+    {
+     "indexid": 28838922,
+     "indexTime": 1796018934237,
+     "id": "urn:usgs-product:ak:shakemap:a2026xrlxje:1796018920725",
+     "type": "shakemap",
+     "code": "a2026xrlxje",
+     "source": "ak",
+     "updateTime": 1796018920725,
+     "status": "UPDATE",
+     "properties": {
+      "depth": "7.4",
+      "event-description": "319 km (198 miles) ESE of Attu Station",
+      "event-type": "ACTUAL",
+      "eventsource": "ak",
+      "eventsourcecode": "a2026xrlxje",
+      "eventtime": "2026-11-30T05:18:27.321Z",
+      "gmice": "WGRW12",
+      "latitude": "51.7118",
+      "longitude": "177.3300",
+      "magnitude": "5.5",
+      "map-status": "automatic",
+      "maximum-latitude": "54.133",
+      "maximum-longitude": "181.55",
+      "maxmmi": "5.154",
+      "maxmmi-grid": "6.391",
+      "maxpga": "0.115",
+      "maxpga-grid": "0.275",
+      "maxpgv": "5.394",
+      "maxpgv-grid": "13.222",
+      "maxpsa03": "0.206",
+      "maxpsa03-grid": "0.476",
+      "maxpsa10": "0.043",
+      "maxpsa10-grid": "0.096",
+      "maxpsa30": "0.005",
+      "maxpsa30-grid": "0.01",
+      "minimum-latitude": "49.167",
+      "minimum-longitude": "173.567",
+      "pdl-client-version": "Version 3.6.0 2026-08-20",
+      "process-timestamp": "2026-11-30T06:07:39Z",
+      "review-status": "automatic",
+      "reviewed-origin": "True",
+      "shakemap-code-version": "4.4.6",
+      "version": "7"
+     },
+     "preferredWeight": 79,
+     "contents": {
+      "download/coverage_psa3p0_high_res.covjson": {
+       "contentType": "application/octet-stream",
+       "lastModified": 1796018912000,
+       "length": 847545,
+       "url": "https://earthquake.usgs.gov/product/shakemap/a2026xrlxje/ak/1796018920725/download/coverage_psa3p0_high_res.covjson",
+       "sha256": "V27sGdkH/heEnc16R2cqjp6HZVoRbduE/aISMFpSfEg="
+      },
+      "download/coverage_psa3p0_medium_res.covjson": {
+       "contentType": "application/octet-stream",
+       "lastModified": 1796018912000,
+       "length": 213178,
+       "url": "https://earthquake.usgs.gov/product/shakemap/a2026xrlxje/ak/1796018920725/download/coverage_psa3p0_medium_res.covjson",
+       "sha256": "pCtlZqVYLSfXfHGecOQw9V6wWwAtrEegDbSm/qvVlz0="
+      },
+      "download/coverage_pgv_high_res.covjson": {
+       "contentType": "application/octet-stream",
+       "lastModified": 1796018911000,
+       "length": 842847,
+       "url": "https://earthquake.usgs.gov/product/shakemap/a2026xrlxje/ak/1796018920725/download/coverage_pgv_high_res.covjson",
+       "sha256": "L6QpN+QiSDT94rU3bb0Ds6WXayERE11sNsPnVNv7ywg="
+      },
+      "download/mmi_legend.png": {
+       "contentType": "image/png",
+       "lastModified": 1796018865000,
+       "length": 47412,
+       "url": "https://earthquake.usgs.gov/product/shakemap/a2026xrlxje/ak/1796018920725/download/mmi_legend.png",
+       "sha256": "Op/OM3kRgh12O5RL4B5L+e2ZxNMooa79DgClfWEJNh0="
+      },
+      "download/info.json": {
+       "contentType": "application/json",
+       "lastModified": 1796018913000,
+       "length": 5370,
+       "url": "https://earthquake.usgs.gov/product/shakemap/a2026xrlxje/ak/1796018920725/download/info.json",
+       "sha256": "KILIwWV5COdEmVq5lPjDOs3H1zr03/Y2N44h7wjFLvE="
+      },
+      "_trimmed": "52 more content entries removed by TerraPulse audit"
+     }
+    }
+   ]
+  }
+ },
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   177.2714,
+   51.7009,
+   10
+  ]
+ },
+ "id": "us6000uef8"
+}

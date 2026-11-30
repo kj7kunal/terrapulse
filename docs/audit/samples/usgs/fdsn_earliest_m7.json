@@ -1,0 +1,214 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "generated": 1796019497000,
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=1800-01-01&minmagnitude=7&orderby=time-asc&limit=5",
+  "title": "USGS Earthquakes",
+  "status": 200,
+  "api": "2.8.4",
+  "limit": 5,
+  "offset": 1
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 7.5,
+    "place": "Northeastern Arkansas (New Madrid Seismic Zone)",
+    "time": -4987410300000,
+    "updated": 1785194744167,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/official18111216081500000",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=official18111216081500000&format=geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 865,
+    "net": "official",
+    "code": "18111216081500000",
+    "ids": ",official18111216081500000,ushis26,",
+    "sources": ",official,ushis,",
+    "types": ",earthquake-name,general-header,general-link,impact-text,origin,",
+    "nst": null,
+    "dmin": null,
+    "rms": null,
+    "gap": null,
+    "magType": "mw",
+    "type": "earthquake",
+    "title": "M 7.5 - Northeastern Arkansas (New Madrid Seismic Zone)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -89.96,
+     36,
+     null
+    ]
+   },
+   "id": "official18111216081500000"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 7,
+    "place": "Western Tennessee (New Madrid Seismic Zone)",
+    "time": -4987392300000,
+    "updated": 1707349954482,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/official18111216131500000",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=official18111216131500000&format=geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 754,
+    "net": "official",
+    "code": "18111216131500000",
+    "ids": ",ushis27,official18111216131500000,",
+    "sources": ",ushis,official,",
+    "types": ",associate,earthquake-name,general-header,general-link,impact-text,origin,",
+    "nst": null,
+    "dmin": null,
+    "rms": null,
+    "gap": null,
+    "magType": "mw",
+    "type": "earthquake",
+    "title": "M 7.0 - Western Tennessee (New Madrid Seismic Zone)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -89.5,
+     36.25,
+     null
+    ]
+   },
+   "id": "official18111216131500000"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 7.3,
+    "place": "North of New Madrid, Missouri (New Madrid Seismic Zone)",
+    "time": -4984102800000,
+    "updated": 1785196384662,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/official18120123150000000",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=official18120123150000000&format=geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 820,
+    "net": "official",
+    "code": "18120123150000000",
+    "ids": ",official18120123150000000,ushis28,",
+    "sources": ",official,ushis,",
+    "types": ",earthquake-name,general-header,general-link,impact-text,origin,",
+    "nst": null,
+    "dmin": null,
+    "rms": null,
+    "gap": null,
+    "magType": "mw",
+    "type": "earthquake",
+    "title": "M 7.3 - North of New Madrid, Missouri (New Madrid Seismic Zone)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -89.5,
+     36.8,
+     null
+    ]
+   },
+   "id": "official18120123150000000"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 7.5,
+    "place": "Western Tennessee (New Madrid Seismic Zone)",
+    "time": -4982825700000,
+    "updated": 1785195451779,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/official18120207094500000",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=official18120207094500000&format=geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 865,
+    "net": "official",
+    "code": "18120207094500000",
+    "ids": ",official18120207094500000,ushis29,",
+    "sources": ",official,ushis,",
+    "types": ",earthquake-name,general-header,general-link,impact-text,origin,",
+    "nst": null,
+    "dmin": null,
+    "rms": null,
+    "gap": null,
+    "magType": "mw",
+    "type": "earthquake",
+    "title": "M 7.5 - Western Tennessee (New Madrid Seismic Zone)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -89.4,
+     36.3,
+     null
+    ]
+   },
+   "id": "official18120207094500000"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 7.5,
+    "place": "Northwest of San Bernardino, California",
+    "time": -4956454800000,
+    "updated": 1785193491768,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/cdmg18121208150000000",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=cdmg18121208150000000&format=geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 865,
+    "net": "cdmg",
+    "code": "18121208150000000",
+    "ids": ",cdmg18121208150000000,ushis31,",
+    "sources": ",cdmg,ushis,",
+    "types": ",general-header,impact-text,origin,",
+    "nst": null,
+    "dmin": null,
+    "rms": null,
+    "gap": null,
+    "magType": "mw",
+    "type": "earthquake",
+    "title": "M 7.5 - Northwest of San Bernardino, California"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.65,
+     34.37,
+     null
+    ]
+   },
+   "id": "cdmg18121208150000000"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.425064087,
+     -41.458808899
+    ]
+   },
+   "properties": {
+    "publicID": "2026p900658",
+    "time": "2026-11-30T05:50:39.606Z",
+    "depth": 47.21670532226562,
+    "magnitude": 2.2657561349445126,
+    "mmi": -1,
+    "locality": "20 km south-east of Nelson",
+    "quality": "best"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178.61227417,
+     -38.42829895
+    ]
+   },
+   "properties": {
+    "publicID": "2026p900653",
+    "time": "2026-11-30T05:48:16.040Z",
+    "depth": 28.298404693603516,
+    "magnitude": 2.804900322097148,
+    "mmi": 2,
+    "locality": "25 km east of Tolaga Bay",
+    "quality": "best"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.299224854,
+     -41.527599335
+    ]
+   },
+   "properties": {
+    "publicID": "2026p900644",
+    "time": "2026-11-30T05:43:31.656Z",
+    "depth": 16.79604148864746,
+    "magnitude": 2.1188019033608985,
+    "mmi": 2,
+    "locality": "20 km north-east of Seddon",
+    "quality": "best"
+   }
+  }
+ ]
+}

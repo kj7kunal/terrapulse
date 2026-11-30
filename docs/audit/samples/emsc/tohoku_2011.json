@@ -1,0 +1,79 @@
+{"type":"FeatureCollection","metadata":{"count":3},"features":[{
+  "geometry": {
+    "type": "Point", 
+    "coordinates": [
+      144.66, 
+      38.22, 
+      -10.0
+    ]
+  }, 
+  "type": "Feature", 
+  "id": "20110311_0000015", 
+  "properties": {
+    "lastupdate": "2011-03-17T09:40:00.0Z", 
+    "magtype": "mw", 
+    "evtype": "ke", 
+    "lon": 144.66, 
+    "auth": "EMSC", 
+    "lat": 38.22, 
+    "depth": 10.0, 
+    "unid": "20110311_0000015", 
+    "mag": 7.6, 
+    "time": "2011-03-11T06:25:49.8Z", 
+    "source_id": "211479", 
+    "source_catalog": "EMSC-RTS", 
+    "flynn_region": "OFF EAST COAST OF HONSHU, JAPAN"
+  }
+},{
+  "geometry": {
+    "type": "Point", 
+    "coordinates": [
+      141.13, 
+      36.3, 
+      -40.0
+    ]
+  }, 
+  "type": "Feature", 
+  "id": "20110311_0000014", 
+  "properties": {
+    "lastupdate": "2011-03-17T08:22:00.0Z", 
+    "magtype": "mw", 
+    "evtype": "ke", 
+    "lon": 141.13, 
+    "auth": "EMSC", 
+    "lat": 36.3, 
+    "depth": 40.0, 
+    "unid": "20110311_0000014", 
+    "mag": 7.9, 
+    "time": "2011-03-11T06:15:41.7Z", 
+    "source_id": "211466", 
+    "source_catalog": "EMSC-RTS", 
+    "flynn_region": "NEAR EAST COAST OF HONSHU, JAPAN"
+  }
+},{
+  "geometry": {
+    "type": "Point", 
+    "coordinates": [
+      142.5, 
+      38.3, 
+      -22.0
+    ]
+  }, 
+  "type": "Feature", 
+  "id": "20110311_0000010", 
+  "properties": {
+    "lastupdate": "2011-03-15T10:13:00.0Z", 
+    "magtype": "mw", 
+    "evtype": "ke", 
+    "lon": 142.5, 
+    "auth": "EMSC", 
+    "lat": 38.3, 
+    "depth": 22.0, 
+    "unid": "20110311_0000010", 
+    "mag": 9.0, 
+    "time": "2011-03-11T05:46:23.8Z", 
+    "source_id": "211443", 
+    "source_catalog": "EMSC-RTS", 
+    "flynn_region": "NEAR EAST COAST OF HONSHU, JAPAN"
+  }
+}]}

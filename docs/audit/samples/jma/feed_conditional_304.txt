@@ -1,0 +1,21 @@
+# 2026-11-30T06:11:59Z  GET https://www.data.jma.go.jp/developer/xml/feed/eqvol.xml
+# Request header: If-None-Match: "e8e33a02119e4d9fcd9fa00701ced8f0"
+HTTP/2 304
+server: AmazonS3
+last-modified: Mon, 30 Nov 2026 05:40:24 GMT
+cache-control: max-age=60
+etag: "e8e33a02119e4d9fcd9fa00701ced8f0"
+x-cache: Hit from cloudfront
+
+# Request header: If-Modified-Since: Mon, 30 Nov 2026 05:40:24 GMT
+HTTP/2 304
+last-modified: Mon, 30 Nov 2026 05:40:24 GMT
+cache-control: max-age=60
+etag: "e8e33a02119e4d9fcd9fa00701ced8f0"
+
+# Request header: Origin: https://example.com
+HTTP/2 200
+access-control-allow-origin: *
+vary: Origin
+
+# Individual message (data/*.xml) responses: cache-control: max-age=86400, ETag + Last-Modified present.

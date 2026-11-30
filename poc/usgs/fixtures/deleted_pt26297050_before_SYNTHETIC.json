@@ -1,0 +1,49 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "status": 200
+ },
+ "_audit_note": "SYNTHETIC pre-deletion state built from the real deleted record (status, magType, updated, place changed). Not a USGS response.",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 7,
+    "place": "Bonin Islands, Japan region",
+    "time": 1792807740000,
+    "updated": 1792808400000,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pt26297050",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=pt26297050&format=geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "automatic",
+    "tsunami": 0,
+    "sig": 0,
+    "net": "pt",
+    "code": "26297050",
+    "ids": ",pt26297050,",
+    "sources": ",pt,",
+    "types": null,
+    "nst": null,
+    "dmin": null,
+    "rms": null,
+    "gap": null,
+    "magType": "Mi",
+    "type": "earthquake",
+    "title": "M 7.0 - "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.9,
+     28,
+     473
+    ]
+   },
+   "id": "pt26297050"
+  }
+ ]
+}
