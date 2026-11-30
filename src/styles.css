@@ -159,21 +159,6 @@ input[aria-invalid="true"] { border-color: rgba(240, 163, 94, 0.6); }
 .hist svg { display: block; overflow: visible; }
 .bar { cursor: pointer; }
 .bar .hit { fill: transparent; }
-.bar .fill { fill: rgba(150, 172, 196, 0.22); }
-.bar.past .fill { fill: rgba(240, 163, 94, 0.55); }
-.bar.current .fill { fill: var(--accent); }
-.bar:hover .fill { fill: rgba(240, 163, 94, 0.85); }
-.ph-line { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 2 2; opacity: 0.8; pointer-events: none; }
-
-.scrub { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent; margin: 0; cursor: pointer; }
-.scrub::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--accent) var(--p), rgba(150, 172, 196, 0.2) var(--p)); }
-.scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35); }
-.scrub::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(150, 172, 196, 0.2); }
-.scrub::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--accent); }
-.scrub::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); }
-.scrub:focus-visible { outline: none; }
-.scrub:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--focus); }
-.scrub:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--focus); }
 
 .tl-labels { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 11.5px; color: var(--muted); }
 .tl-latest { display: flex; gap: 10px; align-items: center; min-width: 0; overflow: hidden; }
@@ -197,6 +182,22 @@ input[aria-invalid="true"] { border-color: rgba(240, 163, 94, 0.6); }
 .about h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 8px; }
 .about ul { margin: 0; padding-left: 18px; }
 .callout { border-left: 3px solid var(--accent); padding: 8px 12px; background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+
+/* ---------- seismograph trace ---------- */
+.hist-slider { cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: 6px; }
+.hist-slider:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pulse-dot .core { fill: var(--accent); }
+.pulse-dot .halo { fill: var(--accent); opacity: 0.28; transform-box: fill-box; transform-origin: center; }
+.pulse-dot .dot-hit { fill: transparent; cursor: grab; }
+@media (prefers-reduced-motion: no-preference) {
+  .pulse-dot.playing .halo { animation: pulse-halo 1.6s ease-in-out infinite; }
+}
+@keyframes pulse-halo { 0%, 100% { transform: scale(1); opacity: 0.28; } 50% { transform: scale(1.5); opacity: 0.1; } }
+.hist-trace ~ .bar:hover .hit { fill: var(--accent-soft); }
+.trace { fill: none; stroke: var(--accent); stroke-width: 1.25; stroke-linejoin: round; }
+.trace.future { opacity: 0.35; }
+.trace-base, .trace-tick { stroke: var(--border-strong); stroke-width: 1; }
+.trace-label { fill: var(--muted); font-size: 9.5px; font-variant-numeric: tabular-nums; }
 
 /* ---------- mobile ---------- */
 @media (max-width: 720px) {
