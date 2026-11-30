@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Sum Claude Code token usage for this project's agent sessions.
-// Usage: node scripts/token-usage.mjs [--since <ISO|last-commit>] [--session <id>] [--all-sessions] [--trailer]
+// Usage: node scripts/token-usage.mjs [--since <ISO|last-commit|branch-start>] [--until <ISO>]
+//          [--session <id>] [--all-sessions] [--exclude <regex>] [--trailer | --markdown]
+// --trailer: commit trailer. --markdown: table for a PR description (one PR = one task).
+// --since branch-start: time of the merge-base with origin/main. --exclude: drop rows whose name matches.
 // With --since, all sessions of this project are read unless --session is given.
 // Reads ~/.claude/projects/<cwd-slug>/<session>.jsonl and <session>/subagents/*.jsonl.
 // No dependencies. Reads local files only.
@@ -23,7 +26,16 @@ if (since === "last-commit") {
   try { since = execSync("git log -1 --format=%cI", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); }
   catch { fail("cannot read the last commit time (git log failed)"); }
   if (!since) fail("the repository has no commits");
+} else if (since === "branch-start") {
+  try {
+    const base = execSync("git merge-base HEAD origin/main", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    since = execSync(`git log -1 --format=%cI ${base}`, { encoding: "utf8" }).trim();
+  } catch { fail("cannot find the merge-base with origin/main"); }
 }
+const until = opt("--until");
+const untilMs = until ? Date.parse(until) : Infinity;
+if (Number.isNaN(untilMs)) fail(`invalid --until value: ${until}`);
+const exclude = opt("--exclude") ? new RegExp(opt("--exclude")) : null;
 const sinceMs = since ? Date.parse(since) : -Infinity;
 if (Number.isNaN(sinceMs)) fail(`invalid --since value: ${since}`);
 
@@ -45,7 +57,8 @@ function sumFile(path) {
     if (!line.includes('"usage"')) continue;
     let o; try { o = JSON.parse(line); } catch { continue; }
     const u = o.message?.usage; if (!u) continue;
-    if (Date.parse(o.timestamp) < sinceMs) continue;
+    const t = Date.parse(o.timestamp);
+    if (t < sinceMs || t > untilMs) continue;
     byReq.set(o.requestId ?? o.message?.id ?? o.uuid, { u, model: o.message?.model ?? "?" });
   }
   const total = zero(); const models = new Set();
@@ -55,7 +68,8 @@ function sumFile(path) {
 
 const rows = [];
 for (const s of chosen) {
-  rows.push({ name: `main:${s.slice(0, 8)}`, ...sumFile(join(projDir, `${s}.jsonl`)) });
+  const main = sumFile(join(projDir, `${s}.jsonl`));
+  if (main.total.requests || chosen.length === 1) rows.push({ name: `main:${s.slice(0, 8)}`, ...main });
   const subDir = join(projDir, s, "subagents");
   if (!existsSync(subDir)) continue;
   for (const f of readdirSync(subDir).filter((f) => f.endsWith(".jsonl"))) {
@@ -66,6 +80,7 @@ for (const s of chosen) {
   }
 }
 
+if (exclude) for (let i = rows.length - 1; i >= 0; i--) if (exclude.test(rows[i].name)) rows.splice(i, 1);
 const grand = zero();
 for (const r of rows) for (const k of Object.keys(grand)) grand[k] += r.total[k];
 const fmt = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}k` : `${n}`);
@@ -75,6 +90,12 @@ if (flag("--trailer")) {
   const top = [...rows].sort((a, b) => (b.total.cacheWrite + b.total.output * 5) - (a.total.cacheWrite + a.total.output * 5))[0];
   console.log(`Token-Usage: ${line(grand)}${since ? ` (since ${since})` : ""}`);
   if (top) console.log(`Token-Top-Consumer: ${top.name} (${line(top.total)})`);
+} else if (flag("--markdown")) {
+  const cell = (t) => `${t.requests} | ${fmt(t.input)} | ${fmt(t.cacheWrite)} | ${fmt(t.cacheRead)} | ${fmt(t.output)}`;
+  console.log("| Scope | Requests | Input | Cache write | Cache read | Output |\n|---|---:|---:|---:|---:|---:|");
+  for (const r of rows) console.log(`| ${r.name} (${r.models.join(", ")}) | ${cell(r.total)} |`);
+  console.log(`| **Total** | ${cell(grand)} |\n`);
+  console.log(`Window: ${since ?? "whole session"} to ${until ?? "now"}.${exclude ? ` Excluded: \`${exclude.source}\`.` : ""} Source: local Claude Code transcripts (\`scripts/token-usage.mjs\`).`);
 } else {
   console.log(`Window: ${since ?? "whole session"}  Sessions: ${chosen.join(", ")}`);
   for (const r of rows) console.log(`${r.name.padEnd(48)} ${line(r.total)}  [${r.models.join(",")}]`);
