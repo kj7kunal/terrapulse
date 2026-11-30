@@ -1,0 +1,67 @@
+{
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 5,
+    "place": "70 km NNE of Miyako, Japan",
+    "time": 1481345097310,
+    "updated": 1489025665040,
+    "status": "reviewed",
+    "tsunami": 0,
+    "magType": "mb"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.3854,
+     40.179,
+     52.02
+    ]
+   },
+   "id": "us20007zqv"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 5.1,
+    "place": "50 km E of Namie, Japan",
+    "time": 1482165672080,
+    "updated": 1766424998247,
+    "status": "reviewed",
+    "tsunami": 0,
+    "magType": "mww"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     141.5612,
+     37.3989,
+     10
+    ]
+   },
+   "id": "us200082kx"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 5.1,
+    "place": "106 km ESE of Iwaki, Japan",
+    "time": 1482513902600,
+    "updated": 1766424019314,
+    "status": "reviewed",
+    "tsunami": 0,
+    "magType": "mb"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.0023,
+     36.7164,
+     23.49
+    ]
+   },
+   "id": "us10007mba"
+  }
+ ]
+}
