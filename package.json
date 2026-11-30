@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "d3-array": "^3.2.5",
     "d3-scale": "^4.0.3",
     "maplibre-gl": "^6.20.0",

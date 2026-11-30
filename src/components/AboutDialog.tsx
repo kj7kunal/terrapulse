@@ -26,6 +26,7 @@ export function AboutDialog({ open, onClose, effective, requested }: Props) {
         <h3>{t('about.dataHeading')}</h3>
         <p>{t('about.data')}</p>
         <p>{t('about.cache')}</p>
+        <p>{t('about.analytics')}</p>
         <p>
           {t('about.threshold', { effective, requested })}
           {effective > requested && <> {t('about.thresholdRaised')}</>}

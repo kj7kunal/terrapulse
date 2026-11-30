@@ -88,6 +88,8 @@ vercel
 - Earthquake data comes from the USGS Earthquake Catalog (ComCat). DOI: [10.5066/F7MS3QZH](https://doi.org/10.5066/F7MS3QZH).
 - Map tiles come from [OpenFreeMap](https://openfreemap.org). They use OpenMapTiles and data from OpenStreetMap contributors.
 
+TerraPulse uses [Vercel Web Analytics](https://vercel.com/docs/analytics) to count page views. It counts one view per page load. Filter changes do not make new views.
+
 TerraPulse is an educational visualization of catalog data. It is not an earthquake early-warning service. It is not an emergency alert service. It does not predict earthquakes.
 
 ## Known limits
