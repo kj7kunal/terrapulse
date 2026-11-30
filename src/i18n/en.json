@@ -118,6 +118,7 @@
   "about.disclaimer": "TerraPulse is an educational visualization of earthquake catalog data. It is not an earthquake early-warning or emergency alert service, and it does not predict earthquakes. Catalog information may be delayed, incomplete, or revised. For urgent information, follow official local authorities and the relevant national agency.",
   "about.dataHeading": "Data",
   "about.data": "Data: U.S. Geological Survey (ComCat), doi:10.5066/F7MS3QZH",
+  "about.analytics": "TerraPulse uses Vercel Web Analytics to count page views. It counts one view per page load.",
   "about.cache": "Data is cached for up to 1 hour, so the newest events can take a while to appear. Catalog values can change as more data are analysed.",
   "about.threshold": "Magnitude threshold in use: M{effective}+ (you chose M{requested}+).",
   "about.thresholdRaised": "For this window the threshold was raised to keep the data fast. Smaller earthquakes did happen; they are not shown.",

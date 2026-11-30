@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { AboutDialog } from './components/AboutDialog'
 import { DetailPanel } from './components/DetailPanel'
 import { Legend } from './components/Legend'
@@ -127,6 +128,7 @@ export function App() {
         </p>
       </footer>
       <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} effective={effective} requested={requested} />
+      <Analytics />
     </div>
   )
 }
